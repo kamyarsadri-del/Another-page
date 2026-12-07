@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#011a09">
+<title>اولیس — نسخهٔ موبایل فارسی</title>
+<style>
+  :root{
+    --bg-base:#011a09;--ink:#f2fbf5;--muted:#a9c9b6;
+    --green:#019529;--green-bright:#2fd45e;--green-soft:#7fd39a;--green-deep:#016b1e;
+    --line:rgba(127,211,154,.22);--red:#c0392b;--red-bright:#e74c3c;
+    --font:"Vazirmatn","Segoe UI",Tahoma,"Calibri",sans-serif;
+    --r:18px;
+    --t-bg:#01240c;--t-bg2:#013318;--t-bg3:#01421f;--t-accent:#2fd45e;--t-soft:#7fd39a;
+  }
+  .hour-08{--t-bg:#0a2a12;--t-bg2:#0e3a1a;--t-bg3:#134a23;--t-accent:#a8f0b8;--t-soft:#c8f7d2}
+  .hour-09{--t-bg:#072813;--t-bg2:#0b351b;--t-bg3:#114423;--t-accent:#8feaa6;--t-soft:#b6f2c5}
+  .hour-10{--t-bg:#052410;--t-bg2:#093018;--t-bg3:#0f3f20;--t-accent:#6fe393;--t-soft:#a0ecb5}
+  .hour-11{--t-bg:#032110;--t-bg2:#072c17;--t-bg3:#0d3a1f;--t-accent:#4fdc82;--t-soft:#8ae6a6}
+  .hour-12{--t-bg:#011d0e;--t-bg2:#052814;--t-bg3:#0b361d;--t-accent:#2fd45e;--t-soft:#7fd39a}
+  .hour-13{--t-bg:#011a0c;--t-bg2:#042411;--t-bg3:#09321a;--t-accent:#26c055;--t-soft:#6fc98c}
+  .hour-15{--t-bg:#011609;--t-bg2:#03200e;--t-bg3:#072c16;--t-accent:#1fae4c;--t-soft:#5fbc7e}
+  .hour-17{--t-bg:#011206;--t-bg2:#021a09;--t-bg3:#052411;--t-accent:#199a43;--t-soft:#4fae6e}
+  .hour-20{--t-bg:#010d04;--t-bg2:#011506;--t-bg3:#031d0b;--t-accent:#148638;--t-soft:#3f9e5e}
+  .hour-22{--t-bg:#010802;--t-bg2:#010f04;--t-bg3:#021607;--t-accent:#0f722f;--t-soft:#2f8a4e}
+  .hour-00{--t-bg:#01050a;--t-bg2:#01090f;--t-bg3:#02110a;--t-accent:#0a5c27;--t-soft:#1f7a3e}
+  .hour-02{--t-bg:#01060b;--t-bg2:#010b10;--t-bg3:#02130b;--t-accent:#0e6a2c;--t-soft:#2a8a46}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg-base);color:var(--ink);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .scroll{
+    height:100vh;height:100dvh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+  }
+  .scroll::-webkit-scrollbar{width:0;height:0}
+
+  .slide{
+    position:relative;
+    min-height:100vh;min-height:100dvh;
+    scroll-snap-align:start;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    padding:calc(env(safe-area-inset-top,0px) + 58px) 20px
+            calc(env(safe-area-inset-bottom,0px) + 34px) 20px;
+    background:
+      radial-gradient(600px 400px at 85% -10%, color-mix(in srgb, var(--t-accent) 20%, transparent), transparent 60%),
+      radial-gradient(500px 360px at 0% 110%, color-mix(in srgb, var(--t-accent) 16%, transparent), transparent 60%),
+      var(--t-bg);
+    --accent:var(--t-accent);
+    --soft:var(--t-soft);
+    text-align:right;
+  }
+
+  /* clock: keep physically on the right, feels natural for UI */
+  .clock{
+    position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;
+    z-index:60;width:52px;height:52px;pointer-events:none;
+    filter:drop-shadow(0 0 8px color-mix(in srgb, var(--clock-accent,#2fd45e) 60%, transparent));
+    --clock-accent:#a8f0b8;
+  }
+  .clock svg{width:100%;height:100%;display:block}
+  .clock .dial-ring{fill:none;stroke:rgba(127,211,154,.28);stroke-width:1.2}
+  .clock .dial-ticks{stroke:rgba(127,211,154,.45);stroke-width:1.6}
+  .clock .hand-hour{stroke:var(--clock-accent);stroke-width:3;stroke-linecap:round;transform-origin:37px 37px;transition:transform .6s ease}
+  .clock .hand-min{stroke:var(--clock-accent);stroke-width:2;stroke-linecap:round;transform-origin:37px 37px;transition:transform .6s ease}
+  .clock .sun-mark{fill:var(--clock-accent);opacity:0;transition:opacity .5s ease}
+  .clock .moon-mark{fill:rgba(200,240,210,.75);opacity:0;transition:opacity .5s ease}
+  .clock.is-day .sun-mark{opacity:1}
+  .clock.is-night .moon-mark{opacity:1}
+
+  /* progress: still grows left-to-right as universal UI convention */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--green-deep),var(--green),var(--green-bright));
+    box-shadow:0 0 12px rgba(47,212,94,.75);
+    transition:width .15s linear;
+  }
+
+  /* counter: moves to the right (start side in RTL) */
+  .counter{
+    position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);
+    z-index:60;font-size:11px;letter-spacing:.16em;color:var(--muted);
+    background:rgba(1,20,10,.55);padding:4px 8px;border-radius:8px;
+    backdrop-filter:blur(6px);cursor:pointer;
+  }
+
+  /* decorative */
+  .deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .deco .shape{position:absolute;opacity:.35}
+  .deco .ring{width:70vmin;height:70vmin;border-radius:50%;
+    border:1px solid rgba(127,211,154,.12);top:-28vmin;right:-24vmin;animation:spin 70s linear infinite}
+  .deco .ring2{width:50vmin;height:50vmin;border-radius:50%;
+    border:1px solid rgba(127,211,154,.08);bottom:-20vmin;left:-16vmin;animation:spin 90s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .deco .hex{width:120px;height:104px;background:rgba(1,149,41,.10);
+    clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);
+    top:14%;left:-30px;transform:rotate(-12deg);animation:bob 14s ease-in-out infinite}
+  .deco .diamond{width:56px;height:56px;background:rgba(127,211,154,.06);
+    bottom:18%;right:8%;transform:rotate(45deg);animation:bob 12s ease-in-out infinite reverse}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-14px) rotate(var(--rot,0deg))}}
+
+  /* typography */
+  .kicker{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:.7em;
+  }
+  .kicker::before{
+    content:"";width:8px;height:8px;background:var(--accent);
+    transform:rotate(45deg);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 80%, transparent);
+  }
+  h1{font-size:clamp(2.4rem,13vw,3.8rem);line-height:1.1;font-weight:700;letter-spacing:-.01em;
+    color:#fff;text-shadow:0 0 30px color-mix(in srgb,var(--accent) 40%, transparent)}
+  h2{font-size:clamp(1.4rem,6.5vw,2rem);line-height:1.3;font-weight:700;margin-bottom:.4em;color:#fff}
+  h3{font-size:1.02rem;font-weight:700;margin-bottom:.3em;color:var(--soft)}
+  p{font-size:clamp(.95rem,4.2vw,1.08rem);line-height:1.8;color:var(--ink);max-width:100%}
+  .muted{color:var(--muted)}
+  .accent{color:var(--accent);font-weight:700;text-shadow:0 0 14px color-mix(in srgb,var(--accent) 50%, transparent)}
+  .red-accent{color:var(--red-bright);font-weight:700}
+  .dropcap::first-letter{
+    float:right;font-size:2.4em;line-height:1;padding-left:.08em;padding-top:.04em;
+    color:var(--accent);font-weight:700;text-shadow:0 0 18px color-mix(in srgb,var(--accent) 55%, transparent);
+  }
+
+  /* pull quote — flipped for RTL */
+  .pull{
+    position:relative;font-style:italic;
+    font-size:clamp(1.05rem,4.6vw,1.3rem);line-height:1.5;
+    margin-top:.9em;padding:.85em 1.1em .85em .9em;color:#eafff1;
+    border-radius:var(--r) 0 0 var(--r);
+    background:linear-gradient(-90deg,color-mix(in srgb,var(--accent) 16%, transparent),transparent);
+    border-right:3px solid var(--accent);
+  }
+  .pull::before{
+    content:"";position:absolute;right:-3px;top:-10px;width:16px;height:16px;
+    border-radius:50%;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 90%, transparent);
+  }
+
+  /* cards stack */
+  .two-col,.three-col{display:flex;flex-direction:column;gap:14px;margin-top:.7em}
+  .card{
+    position:relative;border:1px solid var(--line);
+    background:linear-gradient(160deg,var(--t-bg3),var(--t-bg2) 70%);
+    border-radius:var(--r);padding:1em .95em;
+    box-shadow:0 2px 0 rgba(0,0,0,.35),0 14px 32px -22px rgba(0,0,0,.95),
+               inset 0 1px 0 rgba(127,211,154,.09);
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;top:0;left:0;width:26px;height:26px;
+    background:var(--t-bg);clip-path:polygon(0 0,100% 0,0 100%);opacity:.5;
+  }
+  .card h3{font-size:1rem}
+  .card p{font-size:.9rem;line-height:1.65;color:var(--muted)}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;margin-bottom:.4em;font-size:1.15em;font-weight:700;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 14%, transparent);
+    clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);
+  }
+
+  .badge{
+    display:inline-flex;align-items:center;gap:.4em;
+    font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:.15em 0 .3em;
+  }
+  .badge::before{
+    content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;
+    box-shadow:0 0 8px color-mix(in srgb,var(--accent) 90%, transparent);
+  }
+
+  /* medallion */
+  .medallion{
+    position:relative;display:grid;place-items:center;
+    width:130px;height:130px;margin:14px auto 0;border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, color-mix(in srgb,var(--accent) 22%, transparent),
+      color-mix(in srgb,var(--accent) 6%, transparent) 60%, transparent 70%);
+    box-shadow:inset 0 0 40px color-mix(in srgb,var(--accent) 14%, transparent),
+      0 0 40px color-mix(in srgb,var(--accent) 22%, transparent);
+    text-align:center;direction:ltr;
+  }
+  .medallion::before,.medallion::after{content:"";position:absolute;border-radius:50%}
+  .medallion::before{inset:5px;border:1px dashed rgba(127,211,154,.35);animation:spin 26s linear infinite}
+  .medallion::after{inset:-8px;border:1px solid color-mix(in srgb,var(--accent) 30%, transparent)}
+  .medallion .ch{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);direction:rtl}
+  .medallion .roman{font-size:1.1rem;font-weight:700;color:#fff;margin:.15em 0}
+
+  /* arches */
+  .arch{
+    position:relative;border-radius:80px 80px var(--r) var(--r);
+    padding:1.4em .9em .9em;text-align:center;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%, transparent),
+      color-mix(in srgb,var(--t-bg3) 60%, transparent));
+    border:1px solid var(--line);overflow:hidden;
+  }
+  .arch::before{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:70%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    box-shadow:0 0 12px color-mix(in srgb,var(--accent) 80%, transparent);
+  }
+  .arch .glyph{
+    width:38px;height:38px;margin:0 auto .4em;border-radius:50%;
+    background:color-mix(in srgb,var(--accent) 20%, transparent);
+    display:grid;place-items:center;color:var(--accent);font-weight:700;
+  }
+
+  /* chapter map — keep LTR so Latin abbreviation chips stay readable */
+  .map{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:.7em;
+    direction:ltr;
+  }
+  .map .chip{
+    aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;
+    display:grid;place-items:center;text-align:center;padding:2px;
+    font-size:9px;line-height:1.1;color:var(--muted);
+    background:rgba(1,66,31,.35);
+  }
+  .map .chip .n{font-size:8px;color:rgba(200,240,210,.65);display:block}
+  .map .chip.t{background:color-mix(in srgb,var(--accent) 22%, transparent);color:#dfffe9;border-color:color-mix(in srgb,var(--accent) 55%, transparent)}
+  .map .chip.w{background:rgba(127,211,154,.09);color:#eafff1}
+  .map .chip.r{background:color-mix(in srgb,var(--t-bg3) 70%, transparent);color:#eafff1;border-color:color-mix(in srgb,var(--accent) 50%, transparent)}
+  .map .chip.ban{position:relative;box-shadow:0 0 0 1px var(--red-bright) inset}
+  .map .chip.ban::after{content:"⚠";position:absolute;top:1px;right:2px;font-size:7px;color:var(--red-bright)}
+  .legend{display:flex;flex-direction:column;gap:6px;margin-top:.7em;font-size:.74rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.5em}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+  .legend .lt{background:color-mix(in srgb,var(--accent) 22%, transparent);border:1px solid color-mix(in srgb,var(--accent) 55%, transparent)}
+  .legend .lw{background:rgba(127,211,154,.09);border:1px solid var(--line)}
+  .legend .lr{background:color-mix(in srgb,var(--t-bg3) 70%, transparent);border:1px solid color-mix(in srgb,var(--accent) 50%, transparent)}
+  .legend .lb{background:rgba(192,57,43,.3);border:1px solid var(--red-bright)}
+  .map-caption{margin-top:.6em;font-size:.76rem;color:var(--muted);line-height:1.7}
+  .map-caption b{color:var(--soft)}
+
+  .rail{position:relative;margin-top:.8em;padding-right:1.2em}
+  .rail::before{content:"";position:absolute;right:5px;top:4px;bottom:4px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--t-bg3))}
+  .rail .stop{position:relative;margin-bottom:.6em;font-size:.9rem}
+  .rail .stop::before{content:"";position:absolute;right:-1.2em;top:.45em;width:10px;height:10px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 90%, transparent)}
+  .rail .stop b{color:var(--soft)}
+
+  .stanza{font-style:italic;font-size:1rem;line-height:1.7;text-align:center;color:#e9fff0}
+
+  /* banned banner */
+  .banned{
+    position:relative;display:flex;flex-direction:column;gap:.3em;
+    margin:-58px -20px 1em -20px;
+    padding:calc(env(safe-area-inset-top,0px) + 10px) 18px 10px;
+    font-size:.72rem;letter-spacing:.04em;font-weight:700;color:#fff;
+    background:linear-gradient(90deg,var(--red),var(--red-bright));
+    box-shadow:0 4px 20px rgba(192,57,43,.5);
+  }
+  .banned .ban-year{font-weight:400;letter-spacing:.02em;opacity:.9;font-size:.66rem}
+  .banned::before{content:"⚠ ";font-size:1.1em}
+
+  .obscene{border:1px solid rgba(231,76,60,.4)!important;
+    background:linear-gradient(160deg,rgba(192,57,43,.18),rgba(1,66,31,.4))!important;
+    position:relative}
+  .obscene::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--red),var(--red-bright))}
+  .obscene .badge{color:var(--red-bright)!important}
+  .obscene .badge::before{background:var(--red-bright)!important}
+
+  /* scroll hint */
+  .scroll-hint{
+    position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+    left:50%;transform:translateX(-50%);z-index:60;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:10px;letter-spacing:.16em;color:var(--muted);
+    opacity:.85;pointer-events:none;
+    animation:hintBob 2s ease-in-out infinite;
+    transition:opacity .4s ease;
+  }
+  .scroll-hint .arrow{
+    width:16px;height:16px;border-right:2px solid var(--green-bright);
+    border-bottom:2px solid var(--green-bright);transform:rotate(45deg);
+  }
+  @keyframes hintBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  .scroll-hint.hidden{opacity:0}
+
+  .anim{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .anim.in{opacity:1;transform:translateY(0)}
+
+  @media (max-height:520px) and (orientation:landscape){
+    .slide{padding-top:calc(env(safe-area-inset-top,0px) + 46px);padding-bottom:20px}
+    h1{font-size:2rem}
+    p{font-size:.95rem}
+    .medallion{width:90px;height:90px;margin-top:6px}
+  }
+  @media print{
+    .scroll{height:auto;overflow:visible}
+    .slide{min-height:auto;page-break-after:always;background:#fff!important;color:#12261a}
+    .banned{display:none}
+    .clock,.progress,.counter,.scroll-hint,.deco{display:none}
+    p,h1,h2,h3,.muted,.stanza{color:#12261a!important}
+    .card,.arch{background:#fff;border-color:#c9e6d3}
+    .card p{color:#5b6f63!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">۱ / ۲۳</div>
+<div class="clock" id="clock" style="--clock-accent:#a8f0b8">
+  <svg viewBox="0 0 74 74" aria-hidden="true">
+    <circle class="dial-ring" cx="37" cy="37" r="33"/>
+    <g class="dial-ticks">
+      <line x1="37" y1="6" x2="37" y2="11"/><line x1="37" y1="63" x2="37" y2="68"/>
+      <line x1="6" y1="37" x2="11" y2="37"/><line x1="63" y1="37" x2="68" y2="37"/>
+      <line x1="15" y1="15" x2="18" y2="18"/><line x1="56" y1="56" x2="59" y2="59"/>
+      <line x1="56" y1="18" x2="59" y2="15"/><line x1="15" y1="56" x2="18" y2="59"/>
+    </g>
+    <circle class="sun-mark" cx="37" cy="12" r="3.2"/>
+    <path class="moon-mark" d="M54,20 a6,6 0 1,1 0,10 a5,5 0 1,0 0,-10z"/>
+    <line class="hand-hour" x1="37" y1="37" x2="37" y2="22" id="hourHand"/>
+    <line class="hand-min"  x1="37" y1="37" x2="37" y2="16" id="minHand"/>
+    <circle cx="37" cy="37" r="2.4" fill="var(--clock-accent)"/>
+  </svg>
+</div>
+<div class="scroll-hint" id="scrollHint">
+  <span>اسکرول کنید</span>
+  <div class="arrow"></div>
+</div>
+<div class="deco">
+  <div class="shape ring"></div>
+  <div class="shape ring2"></div>
+  <div class="shape hex"></div>
+  <div class="shape diamond"></div>
+</div>
+
+<main class="scroll" id="scroll">
+
+  <!-- ۱ · عنوان · ۰۸:۰۰ -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">جیمز جویس · ۱۹۲۲</div>
+    <h1 class="anim">اولیس</h1>
+    <p class="anim muted" style="margin-top:.6em">
+      نقشهٔ کامل رمان — از تلماک تا پنه‌لوپه — و پیوندش با اودیسهٔ هومر
+    </p>
+    <div class="pull anim">«تاریخ کابوسی است که می‌کوشم از آن بیدار شوم.»</div>
+    <div class="medallion anim">
+      <div>
+        <div class="ch">دوبلین</div>
+        <div class="roman">XVI · VI · MCMIV</div>
+        <div class="ch">یک روز</div>
+      </div>
+    </div>
+    <p class="anim muted" style="margin-top:1em;font-size:.9em;text-align:center">
+      یک روز · یک شهر · دو سرگردان · و بله‌ای که همه‌چیز را می‌بخشد
+    </p>
+  </section>
+
+  <!-- ۲ · چرا اودیسه · ۰۹:۰۰ -->
+  <section class="slide hour-09" data-time="09:00" data-day>
+    <div class="kicker anim">پرسش بنیادین</div>
+    <h2 class="anim">چرا جویس «اودیسه» را انتخاب کرد؟</h2>
+    <p class="anim dropcap">
+      جویس به دنبال بازگویی سادهٔ حماسه نبود. او «اودیسه» را «انسانی‌ترین» داستان می‌دانست، چون اولیس قهرمانی است که جنگ را دوست ندارد، برای بازگشت به خانه تقلا می‌کند و گاهی فقط می‌خواهد به آواز گوش دهد. قهرمان او نه برای قدرت بدنی، بلکه برای <span class="accent">زیرکی و احتیاط</span> ستایش می‌شود — همان ویژگی‌هایی که بلوم، مردی معمولی، نمایندهٔ آن‌هاست.
+    </p>
+    <div class="card anim">
+      <div class="num">۴</div>
+      <h3>چهار دلیل بنیادین</h3>
+      <p>۱. داربستی برای نظم‌بخشی به آشفتگی مدرن<br>
+         ۲. کنایهٔ حماسی (باثوس) و فروکاستن قهرمان<br>
+         ۳. مضمونی جهانی دربارهٔ پدر، فقدان و بازگشت<br>
+         ۴. خلق یک <span class="accent">حماسهٔ مدرن</span> از دل یک روز عادی</p>
+    </div>
+  </section>
+
+  <!-- ۳ · سه بخش + نقشه · ۱۰:۰۰ -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">ساختار کلان</div>
+    <h2 class="anim">سه بخشِ رمان</h2>
+    <div class="three-col">
+      <div class="arch anim">
+        <div class="glyph">I</div>
+        <h3>تلماک</h3>
+        <p class="muted" style="font-size:.84rem">فصل ۱–۳ · استیون · ۸ تا ۱۱ صبح · جست‌وجوی پدر</p>
+      </div>
+      <div class="arch anim">
+        <div class="glyph">II</div>
+        <h3>سرگردانی‌ها</h3>
+        <p class="muted" style="font-size:.84rem">فصل ۴–۱۵ · بلوم · ۸ صبح تا نیمه‌شب · سفر در دوبلین</p>
+      </div>
+      <div class="arch anim">
+        <div class="glyph">III</div>
+        <h3>بازگشت به خانه</h3>
+        <p class="muted" style="font-size:.84rem">فصل ۱۶–۱۸ · اومائوس، ایتاکا، پنه‌لوپه · بازگشت و تأیید زندگی</p>
+      </div>
+    </div>
+
+    <div class="anim" style="margin-top:1em">
+      <div class="map" aria-label="نقشهٔ فصول">
+        <div class="chip t"><span>Tel</span><span class="n">1</span></div>
+        <div class="chip t"><span>Nes</span><span class="n">2</span></div>
+        <div class="chip t"><span>Pro</span><span class="n">3</span></div>
+        <div class="chip w"><span>Cal</span><span class="n">4</span></div>
+        <div class="chip w"><span>Lot</span><span class="n">5</span></div>
+        <div class="chip w"><span>Had</span><span class="n">6</span></div>
+        <div class="chip w"><span>Aeo</span><span class="n">7</span></div>
+        <div class="chip w"><span>Les</span><span class="n">8</span></div>
+        <div class="chip w"><span>Scy</span><span class="n">9</span></div>
+        <div class="chip w"><span>Wan</span><span class="n">10</span></div>
+        <div class="chip w"><span>Sir</span><span class="n">11</span></div>
+        <div class="chip w"><span>Cyc</span><span class="n">12</span></div>
+        <div class="chip w ban"><span>Nau</span><span class="n">13</span></div>
+        <div class="chip w"><span>Oxe</span><span class="n">14</span></div>
+        <div class="chip w ban"><span>Cir</span><span class="n">15</span></div>
+        <div class="chip r"><span>Eum</span><span class="n">16</span></div>
+        <div class="chip r"><span>Ith</span><span class="n">17</span></div>
+        <div class="chip r ban"><span>Pen</span><span class="n">18</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="lt"></i>تلماک (فصل ۱–۳)</span>
+        <span><i class="lw"></i>سرگردانی‌ها (فصل ۴–۱۵)</span>
+        <span><i class="lr"></i>بازگشت به خانه (فصل ۱۶–۱۸)</span>
+        <span><i class="lb"></i>⚠ صحنهٔ سانسورشده / ممنوع</span>
+      </div>
+      <p class="map-caption">
+        <b>راهنمای خواندن نقشه:</b> هر خانه یک فصل است. حروف، نام هومری آن فصل است (مثلاً <b>Tel</b> = تلماک، <b>Cal</b> = کالیپسو، <b>Pen</b> = پنه‌لوپه). عدد کوچک زیر آن، جایگاه فصل در رمان (۱ تا ۱۸) است. <b class="red-accent">حاشیهٔ قرمز + ⚠</b> فصلی را نشان می‌دهد که محتوای جنسی‌اش باعث سانسور یا ممنوعیت رمان شده است.
+      </p>
+    </div>
+  </section>
+
+  <!-- ۴ · تلماک · ۰۸:۰۰ -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">فصل ۱ · تلماک</div>
+    <h2 class="anim">برج مارتلو · ۸ صبح</h2>
+    <p class="anim">استیون ددالوس با باک مولیگان و هاینز در برج ساحلی زندگی می‌کند. مولیگان در حال اصلاح صورت، مراسم عشای ربانی را به تمسخر می‌گیرد و استیون را به خاطر دعا نکردن بر بالین مادر مرده‌اش سرزنش می‌کند.</p>
+    <div class="pull anim">مولیگان کلید برج را می‌گیرد و می‌رود — استیون او را <span class="accent">غاصب</span> می‌داند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>کلید گرفته می‌شود؛ برج غصب می‌شود — نخستین زخمِ بی‌خانمانی.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>تلماکِ هومر به دنبال پدر گمشده‌اش می‌گردد. استیون هم در جست‌وجوی یک پدر روحانی است — و این جست‌وجو او را در ادامه به بلوم می‌رساند.</p>
+    </div>
+  </section>
+
+  <!-- ۵ · نستور و پروتئوس · ۱۰:۰۰ -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">فصل ۲ و ۳</div>
+    <h2 class="anim">نستور و پروتئوس</h2>
+    <div class="card anim">
+      <h3>نستور · مدرسهٔ دالکی · ۱۰ صبح</h3>
+      <p>استیون درس می‌دهد، دستمزد ناچیز می‌گیرد و آقای دیزی سخنان ضدیهودی می‌زند. جملهٔ معروف متولد می‌شود:</p>
+      <div class="pull" style="font-size:.95em">«تاریخ کابوسی است که می‌کوشم از آن بیدار شوم.»</div>
+    </div>
+    <div class="card anim">
+      <h3>پروتئوس · ساحل سندی‌مانت · ۱۱ صبح</h3>
+      <p>تمام فصل تک‌گویی درونی و جریان سیال ذهن است: فلسفه، الهیات، خاطرات پاریس و مادر مرده.</p>
+      <div class="badge" style="margin-top:.6em">لحظهٔ کلیدی</div>
+      <p>استیون شعری می‌نویسد و حس می‌کند کسی نیست که آن را بخواند.</p>
+    </div>
+  </section>
+
+  <!-- ۶ · کالیپسو · ۰۸:۰۰ -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">فصل ۴ · کالیپسو</div>
+    <h2 class="anim">ورود بلوم · خانهٔ خیابان اکلز</h2>
+    <p class="anim">بلوم صبحانهٔ مالی را آماده می‌کند، کلیه می‌خرد و نامهٔ دخترش و نامهٔ <span class="accent">بلیز بويلان</span> (معشوقهٔ مالی) را می‌بیند. کلیه را می‌سوزاند و به خیانت همسرش فکر می‌کند.</p>
+    <div class="pull anim">مالی = کالیپسو؛ بلوم/اولیس در خانهٔ خود «اسیر» شده است.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>بلوم کلید خانه را جا می‌گذارد و در را کمی باز می‌گذارد تا بتواند برگردد — نخستین نشانهٔ سرگردانی.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>کالیپسو اولیس را هفت سال اسیر کرد؛ مالی بلوم را در خانه نگه داشته است.</p>
+    </div>
+  </section>
+
+  <!-- ۷ · نیلوفرهای آبی · ۱۰:۰۰ -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">فصل ۵ · نیلوفرهای آبی</div>
+    <h2 class="anim">کنار رودخانهٔ لفی · ۱۰ صبح</h2>
+    <p class="anim">نامهٔ مارتا کلیفورد می‌رسد. بلوم در کلیسا می‌نشیند و آیین کاتولیک را با طنز می‌نگرد. سپس صابون لیمویی معروفش را می‌خرد — که تا پایان کتاب همراه اوست.</p>
+    <div class="pull anim">ملوانان اولیس با گل نیلوفر حافظه و ارادهٔ بازگشت را از دست دادند؛ بلوم نیز در «فراموشی موقت» است.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>خرید صابون لیمویی؛ بوی لیمو به موتیف سراسر رمان تبدیل می‌شود.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>نیلوفرهای آبی = فراموشی و فرار موقت از واقعیت خیانت مالی.</p>
+    </div>
+  </section>
+
+  <!-- ۸ · هادس · ۱۱:۰۰ -->
+  <section class="slide hour-11" data-time="11:00" data-day>
+    <div class="kicker anim">فصل ۶ · هادس</div>
+    <h2 class="anim">قبرستان گلاسنوین · ۱۱ صبح</h2>
+    <p class="anim">تشییع جنازهٔ پدی دیگنام. بلوم به پدر خودکشی‌کرده‌اش و پسر نوزاد مرده‌اش <span class="accent">رودی</span> فکر می‌کند. مسیر پر از اشاره به مرگ است.</p>
+    <div class="pull anim">وقتی کالسکه از کنار بويلان می‌گذرد، بلوم به ناخن‌هایش نگاه می‌کند و او را «بدترین مرد دوبلین» می‌خواند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>رویارویی خاموش با بويلان در خیابان — بلوم با نگاه به ناخن‌هایش خود را جدا می‌کند.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>هادس = قلمرو مردگان؛ سفر بلوم/اولیس به جهان زیرین و رویارویی با فقدان.</p>
+    </div>
+  </section>
+
+  <!-- ۹ · آیولوس · ۱۲:۰۰ -->
+  <section class="slide hour-12" data-time="12:00" data-day>
+    <div class="kicker anim">فصل ۷ · آیولوس</div>
+    <h2 class="anim">دفتر روزنامه · ظهر</h2>
+    <p class="anim">بلوم برای تمدید آگهی می‌آید؛ استیون نامهٔ دیزی را می‌آورد. آن‌ها یکدیگر را <span class="accent">می‌بینند اما صحبت نمی‌کنند</span>. فصل با تیترهای طنزآمیز روزنامه روایت می‌شود.</p>
+    <div class="pull anim">«باد» استعاره از گفتار است: فضای دفتر پر از حرف و شایعه، اما اغلب بی‌اثر و گمراه‌کننده.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>نزدیک‌شدنِ بدون وصال بلوم و استیون — یکی از مهم‌ترین لحظات کتاب.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>آیولوس خدای بادهاست؛ کلماتی که مثل باد اولیس را از مسیر منحرف می‌کنند.</p>
+    </div>
+  </section>
+
+  <!-- ۱۰ · لستریگونی‌ها · ۱۳:۰۰ -->
+  <section class="slide hour-13" data-time="13:00" data-day>
+    <div class="kicker anim">فصل ۸ · لستریگونی‌ها</div>
+    <h2 class="anim">میخانهٔ دیوی برن · ۱ بعدازظهر</h2>
+    <p class="anim">بلوم گرسنه است اما از دیدن مشتریان حیوان‌صفت رستوران چندشش می‌شود. ساندویچ پنیر و شراب می‌خورد و از بويلان فرار می‌کند.</p>
+    <div class="pull anim">لستریگونی‌ها آدم‌خوار بودند؛ اینجا مردانی که مثل حیوان غذا می‌خورند بازتابی مدرن از همان «آدم‌خواری»اند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>فرار زیرکانه از بويلان در خیابان — شبیه فرار اولیس از غول‌های آدم‌خوار.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>لستریگونی‌ها = قوم آدم‌خوار؛ غذا خوردن حیوانی به مثابهٔ آدم‌خواری مدرن.</p>
+    </div>
+  </section>
+
+  <!-- ۱۱ · اسکیلا و خاریبدیس · ۱۴:۰۰ -->
+  <section class="slide hour-13" data-time="14:00" data-day>
+    <div class="kicker anim">فصل ۹ · اسکیلا و خاریبدیس</div>
+    <h2 class="anim">کتابخانهٔ ملی · ۲ بعدازظهر</h2>
+    <p class="anim">استیون نظریهٔ پیچیده‌اش دربارهٔ شکسپیر و هملت را ارائه می‌دهد: شکسپیر در «هملت» نقش پدر روحانی خود را بازی کرده است. بلوم از آنجا می‌گذرد و بدون دیده شدن گوش می‌دهد.</p>
+    <div class="pull anim">استیون بین دو خطر فکری گرفتار است: نظریه‌پردازی پیچیده و غرق شدن در شک.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>نظریهٔ «پدر روحانی» به طور غیرمستقیم به رابطهٔ آیندهٔ استیون و بلوم اشاره دارد.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>اسکیلا و خاریبدیس دو خطر مرگبار مسیر اولیس؛ اینجا دو خطر فکری استیون.</p>
+    </div>
+  </section>
+
+  <!-- ۱۲ · صخره‌های سرگردان · ۱۵:۰۰ -->
+  <section class="slide hour-15" data-time="15:00" data-day>
+    <div class="kicker anim">فصل ۱۰ · صخره‌های سرگردان</div>
+    <h2 class="anim">خیابان‌های دوبلین · ۳ بعدازظهر</h2>
+    <p class="anim">۱۹ بخش کوتاه؛ زندگی افراد مختلف شهر در حالی که رژهٔ رسمی می‌گذرد. بلوم، استیون، مالی و بويلان همگی در حرکت‌اند.</p>
+    <div class="pull anim">شهر خود به «صخرهٔ سرگردان» تبدیل شده؛ ساکنانش از کنار هم می‌گذرند بدون اینکه به هم برسند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>مالی از پنجره سکه‌ای به گدا می‌اندازد — تصویری مستقل و سخاوتمند از او، برخلاف تصور بلوم.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>صخره‌های سرگردان = خطر برخورد کشتی‌ها؛ اینجا خطر برخورد تصادفی آدم‌ها در شهر.</p>
+    </div>
+  </section>
+
+  <!-- ۱۳ · سایرن‌ها · ۱۶:۰۰ -->
+  <section class="slide hour-15" data-time="16:00" data-day>
+    <div class="kicker anim">فصل ۱۱ · سایرن‌ها</div>
+    <h2 class="anim">هتل اورموند · ۴ بعدازظهر</h2>
+    <p class="anim">فصل کاملاً موسیقیایی است (فوگ). بلوم شام می‌خورد، صدای پیانو و آواز می‌شنود. مالی و بويلان در همان هتل‌اند و بلوم فرار می‌کند.</p>
+    <div class="pull anim">آواز و موسیقی نیرویی وسوسه‌کننده و خطرناک‌اند؛ بلوم/اولیس باید از آن‌ها عبور کند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>بلوم از پنجره بويلان را می‌بیند که به قرار با مالی می‌رود — و تصمیم می‌گیرد مداخله نکند.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>سایرن‌ها با آواز ملوانان را به کام مرگ می‌کشیدند؛ اینجا آواز و جذابیت زنان.</p>
+    </div>
+  </section>
+
+  <!-- ۱۴ · سیکلوپ‌ها · ۱۷:۰۰ -->
+  <section class="slide hour-17" data-time="17:00">
+    <div class="kicker anim">فصل ۱۲ · سیکلوپ‌ها</div>
+    <h2 class="anim">میخانهٔ بارنی کیرنان · ۵ بعدازظهر</h2>
+    <p class="anim">بحث با «شهروند» ملی‌گرای یهودستیز. جملهٔ معروف بلوم:</p>
+    <div class="pull anim">«مسیح یهودی بود، مثل پدر من.»</div>
+    <p class="anim" style="margin-top:.6em">سپس فرار می‌کند و شهروند قوطی بیسکویت به دنبالش پرت می‌کند.</p>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>پاسخ تاریخی بلوم و فرار از میخانه در حالی که قوطی بیسکویت به سمتش پرت می‌شود.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>سیکلوپ‌ها غول‌های یک‌چشم بودند؛ «شهروند» تک‌بعدی و کوته‌بین است.</p>
+    </div>
+  </section>
+
+  <!-- ۱۵ · نوزیکا · ۲۰:۰۰ · ★ سانسور شده ★ -->
+  <section class="slide hour-20" data-time="20:00" data-night>
+    <div class="banned">
+      <span>این فصل باعث محاکمهٔ ۱۹۲۱ به جرم هرزه‌نگاری شد</span>
+      <span class="ban-year">در آمریکا و بریتانیا تا ۱۹۳۳–۳۴ ممنوع بود</span>
+    </div>
+    <div class="kicker anim">فصل ۱۳ · نوزیکا</div>
+    <h2 class="anim">ساحل سندی‌مانت · ۸ شب</h2>
+    <p class="anim">بلوم به گرتی مک‌داول نگاه می‌کند. فصل به سبک رمان‌های عاشقانهٔ ارزان نوشته شده. <span class="red-accent">بلوم استمناء می‌کند</span> و آتش‌بازی در آسمان منفجر می‌شود.</p>
+    <div class="pull anim">گرتی/نوزیکا موضوع نگاه خیال‌پردازانهٔ بلوم است؛ اما خیال در نهایت به لحظه‌ای خاکی و انسانی می‌رسد.</div>
+    <div class="card obscene anim">
+      <div class="badge">⚠ صحنه‌ای که کتاب را ممنوع کرد</div>
+      <p><strong>چه اتفاقی می‌افتد:</strong> گرتی به عقب خم می‌شود تا آتش‌بازی را تماشا کند و لباس زیرش دیده می‌شود. بلوم از فاصله تماشا می‌کند و استمناء می‌کند. این صحنه از آن رو هرزه‌نگاری شمرده شد که <span class="red-accent">جنسیت غیرباروری</span> را در ملأ عام به تصویر می‌کشید.</p>
+      <div class="badge" style="margin-top:.7em">پیامد تاریخی</div>
+      <p>شمارهٔ ژوئیه–اوت ۱۹۲۰ مجلهٔ <em>The Little Review</em> این فصل را منتشر کرد. انجمن نیویورک برای پیشگیری از فساد، ویراستاران مارگارت اندرسون و جین هیپ را تحت پیگرد قرار داد. در فوریهٔ ۱۹۲۱ آن‌ها مجرم شناخته و هرکدام ۵۰ دلار جریمه شدند. <strong>همین فصلِ خاص، «اولیس» را در آمریکا غیرقابل‌انتشار کرد.</strong></p>
+    </div>
+  </section>
+
+  <!-- ۱۶ · گاوهای خورشید · ۲۲:۰۰ -->
+  <section class="slide hour-22" data-time="22:00" data-night>
+    <div class="kicker anim">فصل ۱۴ · گاوهای خورشید</div>
+    <h2 class="anim">بیمارستان زایمان · ۱۰ شب</h2>
+    <p class="anim">بلوم به دیدن مینا پیورفوی می‌رود که در حال زایمان است. استیون هم آنجاست و <span class="accent">اولین ملاقات واقعی</span> آن‌ها رخ می‌دهد. سبک فصل تقلیدی از دوره‌های مختلف زبان انگلیسی است.</p>
+    <div class="pull anim">پدرِ پسرازدست‌داده و پسرِ پدرازدست‌داده در کنار هم — تولد در برابر رفتار مخرب استیون و دوستانش.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>اولین رویارویی بلوم و استیون؛ بلوم نگران استیون مست است.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>یاران اولیس گاوهای مقدس خورشید را ذبح کردند و نابود شدند؛ اینجا تولد در برابر تخریب.</p>
+    </div>
+  </section>
+
+  <!-- ۱۷ · کیرکه · ۰۰:۰۰ · ★ سانسور شده ★ -->
+  <section class="slide hour-00" data-time="00:00" data-night>
+    <div class="banned">
+      <span>محتوای توهم‌آمیز سادیستیک-مازوخیستیک</span>
+      <span class="ban-year">سهمی در ممنوعیت در آمریکا، بریتانیا و استرالیا داشت</span>
+    </div>
+    <div class="kicker anim">فصل ۱۵ · کیرکه</div>
+    <h2 class="anim">خانهٔ بلا کوهن · نیمه‌شب</h2>
+    <p class="anim">بلوم به دنبال استیون به فاحشه‌خانه می‌رود. فصل به شکل نمایش‌نامه و پر از توهمات. استیون چلچراغ را می‌شکند، سرباز بریتانیایی با مشت به صورتش می‌زند و بلوم از او مراقبت می‌کند.</p>
+    <div class="pull anim">استیون توهم می‌کند جسد مادرش از زمین بالا می‌آید و او را سرزنش می‌کند.</div>
+    <div class="card obscene anim">
+      <div class="badge">⚠ خشن‌ترین محتوای جنسی رمان</div>
+      <p><strong>چه اتفاقی می‌افتد:</strong> در توهمات بلوم، او نقش یک روسپی را می‌گیرد و با صاحب فاحشه‌خانه، بلا کوهن، درگیر <span class="red-accent">بازی‌های سادیستیک-مازوخیستیک و جنسیتی</span> می‌شود. او تحت سلطه قرار می‌گیرد، زنانه می‌شود و در زنجیره‌ای از دگردیسی‌های خیالی تحقیر می‌شود.</p>
+      <div class="badge" style="margin-top:.7em">چرا سانسور شد</div>
+      <p>سانسورگران ویکتوریایی و اوایل قرن بیستم، به‌تصویرکشیدن مازوخیسم، تغییر پوشش و وارونگی جنسیتی را فسادآور می‌دانستند. این صحنه پویایی قدرت و روابط استثماری در جامعهٔ «محترم» را بازتاب می‌داد. این فصل از جمله بخش‌هایی بود که پروندهٔ دادگاه ۱۹۳۳ را ضروری کرد.</p>
+    </div>
+  </section>
+
+  <!-- ۱۸ · اومائوس · ۰۲:۰۰ -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">فصل ۱۶ · اومائوس</div>
+    <h2 class="anim">پناهگاه کاب‌من · ۱ بامداد</h2>
+    <p class="anim">بلوم استیون را به پناهگاه می‌برد. کاکائو می‌نوشند و دربارهٔ زبان و زندگی صحبت می‌کنند. بلوم پیشنهاد می‌کند شب را در خانهٔ او بماند.</p>
+    <div class="pull anim">کاکائو لحظه‌ای از صمیمیت و مراقبت پدرانه است.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>تعارف کاکائو؛ استیون پیشنهاد را رد می‌کند اما رابطه‌ای انسانی شکل گرفته است.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>اومائوس خوکچران وفادار اولیس بود؛ اینجا بلوم/اولیس به استیون/تلماک پناه می‌دهد.</p>
+    </div>
+  </section>
+
+  <!-- ۱۹ · ایتاکا · ۰۲:۰۰ -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">فصل ۱۷ · ایتاکا</div>
+    <h2 class="anim">خانهٔ بلوم · ۲ بامداد</h2>
+    <p class="anim">بلوم و استیون به خیابان اکلز می‌روند. استیون پیشنهاد را رد می‌کند، در حیاط ادرار می‌کند و در شب ناپدید می‌شود. فصل به سبک پرسش و پاسخ نوشته شده.</p>
+    <div class="pull anim">بلوم/اولیس به خانه (ایتاکا) بازمی‌گردد، اما این بازگشت کامل نیست چون استیون/تلماک او را ترک می‌کند.</div>
+    <div class="card anim">
+      <div class="badge">لحظهٔ کلیدی</div>
+      <p>ادرار کردن کنار هم در حیاط — نماد پیوند نهایی و در عین حال خاکی این دو نفر.</p>
+      <div class="badge" style="margin-top:.8em">دلیل نام‌گذاری</div>
+      <p>ایتاکا وطن اولیس است؛ بازگشت بلوم به خانه پس از سرگردانی.</p>
+    </div>
+  </section>
+
+  <!-- ۲۰ · پنه‌لوپه · ۰۲:۰۰ · ★ سانسور شده ★ -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="banned">
+      <span>در دادگاه ۱۹۳۳ به دلیل صراحت جنسی استناد شد</span>
+      <span class="ban-year">«آن چیز بزرگ قرمز وحشی»</span>
+    </div>
+    <div class="kicker anim">فصل ۱۸ · پنه‌لوپه</div>
+    <h2 class="anim">اتاق خواب بلوم · بعد از نیمه‌شب</h2>
+    <p class="anim">مالی در تخت دراز کشیده و در جریان سیال ذهن بی‌وقفه، بدون نقطه‌گذاری، به همه‌چیز فکر می‌کند: جوانی‌اش در جبل‌طارق، معشوقه‌هایش، خیانتش به بلوم و لحظه‌ای که به او پاسخ مثبت داد.</p>
+    <div class="pull anim">«... و بله، گفت بله، خواهم گفت بله.»</div>
+    <div class="card obscene anim">
+      <div class="badge">⚠ زبان صریح فصل پایانی</div>
+      <p><strong>چه اتفاقی می‌افتد:</strong> تک‌گویی هشت‌جمله‌ای مالی، خاطرات صریح جنسی با بويلان را در بر می‌گیرد: او <span class="red-accent">«آن چیز بزرگ قرمز وحشی»</span> و «نگاه سرسخت و کینه‌توز چشمانش» را به یاد می‌آورد. همچنین آشکارا دربارهٔ قاعدگی، کارکردهای بدن و میل خود می‌اندیشد.</p>
+      <div class="badge" style="margin-top:.7em">چرا سانسور شد</div>
+      <p>در دادگاه ۱۹۳۳ آمریکا (<em>ایالات متحده در برابر کتابی به نام اولیس</em>)، این فصل به‌طور خاص به دلیل صراحت جنسی و «زبان هرزه» محکوم شد. قاضی وولزی با این حال رأی داد که رمان به‌عنوان یک کل هرزه‌نگاری نیست — و یادآور شد که «هرچند در بسیاری جاها اثرِ اولیس بر خواننده بی‌گمان تا حدی تهوع‌آور است، در هیچ‌کجا گرایش به شهوت‌انگیزی ندارد». ممنوعیت لغو و رندوم‌هاوس در ژانویهٔ ۱۹۳۴ رمان را منتشر کرد.</p>
+    </div>
+  </section>
+
+  <!-- ۲۱ · ملاقات · ۲۲:۰۰ -->
+  <section class="slide hour-22" data-time="22:00" data-night>
+    <div class="kicker anim">قلب رمان</div>
+    <h2 class="anim">چرا این دو باید به هم برسند؟</h2>
+    <p class="anim">جویس عمداً بلوم را از «تلماک» دور نگه داشت تا خلأ پدر را حس کنیم. استیونِ تنها دنبال پدر می‌گردد؛ بلومِ سرگردان از خانه فرار می‌کند. در فصل ۱۴ این دو به هم می‌رسند و بلوم نقش «پدر روحانی» را برای استیون بازی می‌کند.</p>
+    <div class="pull anim">این پیوند، ستون فقراتِ معنایی رمان است — نه یک تصادف.</div>
+    <div class="card anim">
+      <div class="badge">سه لایهٔ پیوند</div>
+      <div class="rail">
+        <div class="stop"><b>پدر و پسر</b> — بلوم و استیون</div>
+        <div class="stop"><b>اولیس و تلماک</b> — اسطوره</div>
+        <div class="stop"><b>نویسنده و اثر</b> — جویس و شکسپیر، در نظریهٔ فصل ۹</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۲۲ · چرا هومر · ۰۸:۰۰ -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">جمع‌بندی</div>
+    <h2 class="anim">پیوند «اولیس» و «اودیسه» تزئینی نیست</h2>
+    <div class="three-col">
+      <div class="arch anim">
+        <div class="glyph">I</div>
+        <h3>داربست</h3>
+        <p class="muted" style="font-size:.84rem">نظم بخشیدن به آشفتگی زندگی مدرن با الگوی کهن اسطوره‌ای.</p>
+      </div>
+      <div class="arch anim">
+        <div class="glyph">II</div>
+        <h3>کنایه</h3>
+        <p class="muted" style="font-size:.84rem">قهرمان حماسی در قالب مردی معمولی؛ فروکاستن شکوه به انسانیت.</p>
+      </div>
+      <div class="arch anim">
+        <div class="glyph">III</div>
+        <h3>حماسهٔ مدرن</h3>
+        <p class="muted" style="font-size:.84rem">زندگی یک انسان معمولی در یک روز عادی، به اندازهٔ سفرهای اولیس حماسی است.</p>
+      </div>
+    </div>
+    <p class="anim muted" style="margin-top:1em">
+      جویس از دل یک داستان به‌ظاهر ساده، لایه‌ای از معنای اسطوره‌ای و تأملاتی عمیق دربارهٔ انسانیت، حافظه و بازگشت به خانه ساخت.
+    </p>
+  </section>
+
+  <!-- ۲۳ · پایان · ۰۲:۰۰ -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">پایان</div>
+    <h2 class="anim" style="text-align:center">و بله، گفت بله، خواهم گفت بله</h2>
+    <div class="card anim" style="margin-top:.8em">
+      <div class="stanza">«تاریخ کابوسی است که می‌کوشم از آن بیدار شوم.»</div>
+      <p class="muted" style="text-align:center;margin-top:.4em;font-size:.8em">— استیون ددالوس</p>
+    </div>
+    <div class="card obscene anim" style="margin-top:10px">
+      <div class="stanza" style="color:var(--red-bright)">«... و بله، گفت بله، خواهم گفت بله.»</div>
+      <p class="muted" style="text-align:center;margin-top:.4em;font-size:.8em">— مالی بلوم (فصلی که به پایان ممنوعیت کمک کرد)</p>
+    </div>
+    <p class="anim muted" style="text-align:center;margin-top:1em;font-size:.85em">
+      اولیس · جیمز جویس · ۱۹۲۲ · در آمریکا و بریتانیا تا ۱۹۳۳–۳۴ ممنوع بود
+    </p>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const scroll = document.getElementById('scroll');
+  const slides = [...document.querySelectorAll('.slide')];
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const clock = document.getElementById('clock');
+  const hourHand = document.getElementById('hourHand');
+  const minHand = document.getElementById('minHand');
+  const hint = document.getElementById('scrollHint');
+  const fa = n => n.toLocaleString('fa-IR');
+  let current = 0;
+
+  function setClock(slide){
+    const t = slide.dataset.time || '12:00';
+    const [h,m] = t.split(':').map(Number);
+    hourHand.style.transform = `rotate(${((h%12)*30 + m*0.5)}deg)`;
+    minHand.style.transform  = `rotate(${m*6}deg)`;
+    const accent = getComputedStyle(slide).getPropertyValue('--t-accent').trim();
+    clock.style.setProperty('--clock-accent', accent);
+    const isDay = slide.hasAttribute('data-day');
+    const isNight = slide.hasAttribute('data-night');
+    clock.classList.toggle('is-day', isDay);
+    clock.classList.toggle('is-night', isNight || (!isDay && (h>=18 || h<6)));
+  }
+
+  function reveal(slide){
+    slide.querySelectorAll('.anim').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), i * 70);
+    });
+  }
+  function resetAnims(slide){
+    slide.querySelectorAll('.anim').forEach(el => el.classList.remove('in'));
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting && entry.intersectionRatio > 0.55){
+        const idx = slides.indexOf(entry.target);
+        if(idx !== current){
+          resetAnims(slides[current]);
+          current = idx;
+          setClock(slides[current]);
+          reveal(slides[current]);
+          counter.textContent = fa(current+1) + ' / ' + fa(slides.length);
+        }
+        if(idx > 0) hint.classList.add('hidden');
+        else hint.classList.remove('hidden');
+      }
+    });
+  }, {root: scroll, threshold: [0.55]});
+
+  slides.forEach(s => io.observe(s));
+
+  function updateProgress(){
+    const max = scroll.scrollHeight - scroll.clientHeight;
+    const pct = max > 0 ? (scroll.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+  }
+  scroll.addEventListener('scroll', updateProgress, {passive:true});
+
+  setClock(slides[0]);
+  reveal(slides[0]);
+  counter.textContent = fa(1) + ' / ' + fa(slides.length);
+  updateProgress();
+
+  /* tap counter → next slide */
+  counter.addEventListener('click', () => {
+    const next = Math.min(current + 1, slides.length - 1);
+    slides[next].scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

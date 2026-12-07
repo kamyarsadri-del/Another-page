@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulysses — Night in Dublin · Banned & Obscene</title>
+<style>
+  :root{
+    --bg-base:#011a09;--ink:#f2fbf5;--muted:#a9c9b6;
+    --green:#019529;--green-bright:#2fd45e;--green-soft:#7fd39a;--green-deep:#016b1e;
+    --line:rgba(127,211,154,.22);--red:#c0392b;--red-bright:#e74c3c;
+    --font:"Calibri","Segoe UI",system-ui,sans-serif;--r:22px;
+    --t-bg:#01240c;--t-bg2:#013318;--t-bg3:#01421f;--t-accent:#2fd45e;--t-soft:#7fd39a;
+  }
+  .hour-08{--t-bg:#0a2a12;--t-bg2:#0e3a1a;--t-bg3:#134a23;--t-accent:#a8f0b8;--t-soft:#c8f7d2}
+  .hour-09{--t-bg:#072813;--t-bg2:#0b351b;--t-bg3:#114423;--t-accent:#8feaa6;--t-soft:#b6f2c5}
+  .hour-10{--t-bg:#052410;--t-bg2:#093018;--t-bg3:#0f3f20;--t-accent:#6fe393;--t-soft:#a0ecb5}
+  .hour-11{--t-bg:#032110;--t-bg2:#072c17;--t-bg3:#0d3a1f;--t-accent:#4fdc82;--t-soft:#8ae6a6}
+  .hour-12{--t-bg:#011d0e;--t-bg2:#052814;--t-bg3:#0b361d;--t-accent:#2fd45e;--t-soft:#7fd39a}
+  .hour-13{--t-bg:#011a0c;--t-bg2:#042411;--t-bg3:#09321a;--t-accent:#26c055;--t-soft:#6fc98c}
+  .hour-15{--t-bg:#011609;--t-bg2:#03200e;--t-bg3:#072c16;--t-accent:#1fae4c;--t-soft:#5fbc7e}
+  .hour-17{--t-bg:#011206;--t-bg2:#021a09;--t-bg3:#052411;--t-accent:#199a43;--t-soft:#4fae6e}
+  .hour-20{--t-bg:#010d04;--t-bg2:#011506;--t-bg3:#031d0b;--t-accent:#148638;--t-soft:#3f9e5e}
+  .hour-22{--t-bg:#010802;--t-bg2:#010f04;--t-bg3:#021607;--t-accent:#0f722f;--t-soft:#2f8a4e}
+  .hour-00{--t-bg:#01050a;--t-bg2:#01090f;--t-bg3:#02110a;--t-accent:#0a5c27;--t-soft:#1f7a3e}
+  .hour-02{--t-bg:#01060b;--t-bg2:#010b10;--t-bg3:#02130b;--t-accent:#0e6a2c;--t-soft:#2a8a46}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg-base);color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(127,211,154,.07) 1px,transparent 1px);background-size:5px 5px;opacity:.45}
+
+  .stage{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:6.5vh 8.5vw;opacity:0;transform:scale(.96) translateY(22px);filter:blur(7px);
+    transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .85s ease,background 1.4s ease;
+    pointer-events:none;z-index:1;
+    background:
+      radial-gradient(1100px 620px at 82% -12%, color-mix(in srgb, var(--t-accent) 22%, transparent), transparent 60%),
+      radial-gradient(900px 520px at 8% 112%, color-mix(in srgb, var(--t-accent) 18%, transparent), transparent 62%),
+      var(--t-bg)}
+  .slide.active{opacity:1;transform:scale(1) translateY(0);filter:blur(0);pointer-events:auto;z-index:2}
+  .slide{--accent:var(--t-accent);--soft:var(--t-soft)}
+
+  .banned{
+    position:absolute;top:0;left:0;right:0;z-index:10;
+    display:flex;align-items:center;gap:.8em;
+    padding:.65em 1.4em;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:#fff;
+    background:linear-gradient(90deg,var(--red),var(--red-bright),var(--red));
+    box-shadow:0 4px 24px rgba(192,57,43,.5);
+    animation:bannerPulse 2.5s ease-in-out infinite}
+  @keyframes bannerPulse{0%,100%{box-shadow:0 4px 24px rgba(192,57,43,.5)}50%{box-shadow:0 4px 36px rgba(231,76,60,.8)}}
+  .banned::before{content:"⚠";font-size:1.2em;animation:warn 1.2s ease-in-out infinite}
+  @keyframes warn{0%,100%{opacity:1}50%{opacity:.4}}
+  .banned .ban-year{margin-left:auto;opacity:.85;font-weight:400;letter-spacing:.12em}
+
+  .obscene{
+    border:1px solid rgba(231,76,60,.35)!important;
+    background:linear-gradient(160deg,rgba(192,57,43,.18),rgba(1,66,31,.4))!important;
+    position:relative}
+  .obscene::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--red),var(--red-bright));
+    box-shadow:0 0 14px rgba(231,76,60,.7)}
+  .obscene .badge{color:var(--red-bright)!important}
+  .obscene .badge::before{background:var(--red-bright)!important;box-shadow:0 0 12px rgba(231,76,60,.9)!important}
+
+  .clock{position:fixed;top:26px;right:30px;z-index:60;width:74px;height:74px;pointer-events:none;
+    filter:drop-shadow(0 0 10px color-mix(in srgb, var(--clock-accent,#2fd45e) 60%, transparent));--clock-accent:#2fd45e}
+  .clock svg{width:100%;height:100%;display:block}
+  .clock .dial-ring{fill:none;stroke:rgba(127,211,154,.28);stroke-width:1}
+  .clock .dial-ticks{stroke:rgba(127,211,154,.45);stroke-width:1.5}
+  .clock .hand-hour{stroke:var(--clock-accent);stroke-width:2.6;stroke-linecap:round;transform-origin:37px 37px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .clock .hand-min{stroke:var(--clock-accent);stroke-width:1.8;stroke-linecap:round;transform-origin:37px 37px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .clock .sun-moon{transition:opacity 1.2s ease}
+  .clock .label{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+    font-size:9px;letter-spacing:.18em;color:var(--clock-accent);white-space:nowrap;text-transform:uppercase;font-weight:700;transition:color 1.2s ease}
+  .clock .sun-mark{fill:var(--clock-accent);opacity:0;transition:opacity 1.2s ease}
+  .clock .moon-mark{fill:rgba(200,240,210,.75);opacity:0;transition:opacity 1.2s ease}
+  .clock.is-day .sun-mark{opacity:1}.clock.is-night .moon-mark{opacity:1}
+
+  .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .particle{position:absolute;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--t-accent,#2fd45e) 55%,transparent),transparent 70%);
+    animation:float linear infinite;opacity:.35}
+  @keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.4}90%{opacity:.4}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
+  .deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .deco .shape{position:absolute;opacity:.5}
+  .deco .ring{width:52vmax;height:52vmax;border-radius:50%;border:1px solid rgba(127,211,154,.14);top:-22vmax;right:-18vmax;animation:spin 60s linear infinite}
+  .deco .ring::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(127,211,154,.12)}
+  .deco .ring2{width:38vmax;height:38vmax;border-radius:50%;border:1px solid rgba(127,211,154,.09);bottom:-16vmax;left:-12vmax;animation:spin 90s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .deco .hex{width:220px;height:190px;background:rgba(1,149,41,.10);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);top:12%;left:6%;transform:rotate(-12deg);animation:bob 12s ease-in-out infinite}
+  .deco .hex2{width:150px;height:130px;background:rgba(47,212,94,.07);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);bottom:14%;right:8%;transform:rotate(18deg);animation:bob 16s ease-in-out infinite reverse}
+  .deco .tri{width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:100px solid rgba(1,149,41,.11);bottom:22%;left:18%;transform:rotate(24deg);animation:bob 14s ease-in-out infinite}
+  .deco .diamond{width:90px;height:90px;background:rgba(127,211,154,.07);top:20%;right:16%;transform:rotate(45deg);animation:bob 11s ease-in-out infinite reverse}
+  .deco .diag{position:absolute;width:140vw;height:1px;background:linear-gradient(90deg,transparent,rgba(47,212,94,.20),transparent);top:62%;left:-20vw;transform:rotate(-8deg)}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-18px) rotate(var(--rot,0deg))}}
+
+  .kicker{display:inline-flex;align-items:center;gap:.6em;font-size:clamp(10.5px,1vw,13px);letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.05em}
+  .kicker::before{content:"";width:10px;height:10px;background:var(--accent);transform:rotate(45deg);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 80%,transparent)}
+  h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 0 46px color-mix(in srgb,var(--accent) 40%,transparent)}
+  h2{font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.12;font-weight:700;margin-bottom:.45em;color:#fff}
+  h3{font-size:clamp(1rem,1.5vw,1.3rem);font-weight:700;margin-bottom:.3em;color:var(--soft)}
+  p{font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.72;color:var(--ink);max-width:64ch}
+  .muted{color:var(--muted)}
+  .accent{color:var(--accent);font-weight:700;text-shadow:0 0 18px color-mix(in srgb,var(--accent) 50%,transparent)}
+  .red-accent{color:var(--red-bright);font-weight:700;text-shadow:0 0 18px rgba(231,76,60,.5)}
+  .dropcap::first-letter{float:left;font-size:4.4em;line-height:.78;padding-right:.1em;padding-top:.04em;color:var(--accent);font-weight:700;text-shadow:0 0 26px color-mix(in srgb,var(--accent) 55%,transparent)}
+  .pull{position:relative;font-style:italic;font-size:clamp(1.3rem,2.35vw,1.9rem);line-height:1.42;margin-top:1.1em;padding:1.05em 1.2em 1.05em 1.5em;color:#eafff1;border-radius:0 var(--r) var(--r) 0;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,transparent),transparent);border-left:4px solid var(--accent);box-shadow:inset 0 0 40px color-mix(in srgb,var(--accent) 8%,transparent)}
+  .pull::before{content:"";position:absolute;left:-4px;top:-14px;width:22px;height:22px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 90%,transparent)}
+  .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:3.2vw;align-items:center;margin-top:.6em}
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:1em}
+  .card{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--t-bg3),var(--t-bg2) 70%);border-radius:var(--r);padding:1.35em 1.25em;box-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(127,211,154,.09);transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease,background 1.4s ease;overflow:hidden}
+  .card::after{content:"";position:absolute;top:0;right:0;width:34px;height:34px;background:var(--t-bg);clip-path:polygon(100% 0,0 0,100% 100%);opacity:.5;transition:background 1.4s ease}
+  .card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 2px 0 rgba(0,0,0,.35),0 30px 64px -24px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 1px 0 rgba(127,211,154,.14)}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;margin-bottom:.5em;font-size:1.35em;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,transparent)}
+  .card h3{font-size:clamp(.95rem,1.25vw,1.12rem)}
+  .card p{font-size:clamp(.8rem,1.02vw,.95rem);line-height:1.55;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;gap:.45em;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:.2em 0 .35em}
+  .badge::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 90%,transparent)}
+  .medallion{position:relative;display:grid;place-items:center;width:clamp(120px,15vw,180px);height:clamp(120px,15vw,180px);margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent) 6%,transparent) 60%,transparent 70%);box-shadow:inset 0 0 50px color-mix(in srgb,var(--accent) 14%,transparent),0 0 60px color-mix(in srgb,var(--accent) 25%,transparent)}
+  .medallion::before,.medallion::after{content:"";position:absolute;border-radius:50%}
+  .medallion::before{inset:6px;border:1px dashed rgba(127,211,154,.35);animation:spin 26s linear infinite}
+  .medallion::after{inset:-10px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+  .medallion .ch{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+  .medallion .roman{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--accent) 60%,transparent)}
+  .arch{position:relative;border-radius:120px 120px var(--r) var(--r);padding:2.1em 1.2em 1.3em;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--t-bg3) 60%,transparent));border:1px solid var(--line);overflow:hidden;transition:background 1.4s ease}
+  .arch::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:70%;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 80%,transparent)}
+  .arch .glyph{width:46px;height:46px;margin:0 auto .55em;border-radius:50%;background:color-mix(in srgb,var(--accent) 20%,transparent);display:grid;place-items:center;color:var(--accent);font-weight:700;font-size:1.1em;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 40%,transparent)}
+  .map-wrap{margin-top:1.1em}.map{display:grid;grid-template-columns:repeat(9,1fr);gap:.55vw}
+  .map .chip{aspect-ratio:1/1;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;padding:2px;font-size:clamp(.5rem,.82vw,.72rem);line-height:1.1;color:var(--muted);background:rgba(1,66,31,.35);transition:.35s}
+  .map .chip .n{font-size:.62em;letter-spacing:.08em;color:rgba(200,240,210,.65);display:block}
+  .map .chip.t{background:color-mix(in srgb,var(--accent) 22%,transparent);color:#dfffe9;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+  .map .chip.w{background:rgba(127,211,154,.09);color:#eafff1}
+  .map .chip.r{background:color-mix(in srgb,var(--t-bg3) 70%,transparent);color:#eafff1;border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+  .map .chip.ban{position:relative;box-shadow:0 0 0 1px var(--red-bright) inset}
+  .map .chip.ban::after{content:"⚠";position:absolute;top:1px;right:2px;font-size:.6em;color:var(--red-bright)}
+  .legend{display:flex;flex-wrap:wrap;gap:1.2em;margin-top:.8em;font-size:.8rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.45em}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .legend .lt{background:color-mix(in srgb,var(--accent) 22%,transparent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+  .legend .lw{background:rgba(127,211,154,.09);border:1px solid var(--line)}
+  .legend .lr{background:color-mix(in srgb,var(--t-bg3) 70%,transparent);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+  .legend .lb{background:rgba(192,57,43,.3);border:1px solid var(--red-bright)}
+  .map-caption{margin-top:.6em;font-size:.8rem;color:var(--muted);line-height:1.55}.map-caption b{color:var(--soft)}
+  .rail{position:relative;margin-top:1.1em;padding-left:1.4em}
+  .rail::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--accent),var(--t-bg3));box-shadow:0 0 10px color-mix(in srgb,var(--accent) 50%,transparent)}
+  .rail .stop{position:relative;margin-bottom:.7em}
+  .rail .stop::before{content:"";position:absolute;left:-1.4em;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 90%,transparent)}
+  .rail .stop b{color:var(--soft)}
+  .stanza{font-style:italic;font-size:clamp(1.1rem,1.9vw,1.6rem);line-height:1.6;text-align:center;max-width:46ch;margin:0 auto;color:#e9fff0}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--green-deep),var(--green),var(--green-bright));box-shadow:0 0 14px rgba(47,212,94,.75);transition:width .5s ease;animation:breathe 3.5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(47,212,94,.55)}50%{box-shadow:0 0 22px rgba(47,212,94,.95)}}
+  .counter{position:fixed;bottom:20px;left:28px;z-index:50;font-size:13px;letter-spacing:.14em;color:var(--muted)}
+  .hint{position:fixed;bottom:20px;right:28px;z-index:50;font-size:12px;letter-spacing:.12em;color:var(--muted);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:.85}}
+  .dots{position:fixed;top:50%;left:16px;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:50}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(127,211,154,.28);cursor:pointer;transition:.35s}
+  .dot:hover{background:rgba(47,212,94,.6);transform:scale(1.25)}
+  .dot.active{background:var(--green-bright);transform:scale(1.45);box-shadow:0 0 12px rgba(47,212,94,.9)}
+  .slide.active .anim{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .slide.active .anim.d1{animation-delay:.08s}.slide.active .anim.d2{animation-delay:.20s}
+  .slide.active .anim.d3{animation-delay:.32s}.slide.active .anim.d4{animation-delay:.44s}
+  .slide.active .anim.d5{animation-delay:.56s}.slide.active .anim.d6{animation-delay:.68s}
+  @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+  @media print{
+    body{overflow:visible;background:#fff;color:#12261a}
+    body::before,.particles,.deco,.clock,.banned{display:none}
+    .slide{position:relative;opacity:1;transform:none;filter:none;page-break-after:always;height:100vh;background:#fff!important;color:#12261a}
+    .slide p,.slide h1,.slide h2,.slide h3,.slide .pull,.slide .stanza,.slide .muted{color:#12261a!important;text-shadow:none}
+    .card,.arch{background:#fff;border-color:#c9e6d3;box-shadow:none}
+    .card p{color:#5b6f63!important}
+    .obscene{border-color:#e74c3c!important}
+    .progress,.counter,.hint,.dots{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="clock" id="clock" style="--clock-accent:#a8f0b8">
+  <svg viewBox="0 0 74 74" aria-hidden="true">
+    <circle class="dial-ring" cx="37" cy="37" r="33"/>
+    <g class="dial-ticks">
+      <line x1="37" y1="6" x2="37" y2="11"/><line x1="37" y1="63" x2="37" y2="68"/>
+      <line x1="6" y1="37" x2="11" y2="37"/><line x1="63" y1="37" x2="68" y2="37"/>
+      <line x1="15" y1="15" x2="18" y2="18"/><line x1="56" y1="56" x2="59" y2="59"/>
+      <line x1="56" y1="18" x2="59" y2="15"/><line x1="15" y1="56" x2="18" y2="59"/>
+    </g>
+    <circle class="sun-mark" cx="37" cy="12" r="3.2"/>
+    <path class="moon-mark" d="M54,20 a6,6 0 1,1 0,10 a5,5 0 1,0 0,-10z"/>
+    <line class="hand-hour" x1="37" y1="37" x2="37" y2="22" id="hourHand"/>
+    <line class="hand-min"  x1="37" y1="37" x2="37" y2="16" id="minHand"/>
+    <circle cx="37" cy="37" r="2.4" fill="var(--clock-accent)"/>
+  </svg>
+  <div class="label" id="clockLabel">08:00 · Morning</div>
+</div>
+
+<div class="particles" id="particles"></div>
+<div class="deco">
+  <div class="shape ring"></div><div class="shape ring2"></div>
+  <div class="shape hex"></div><div class="shape hex2"></div>
+  <div class="shape tri"></div><div class="shape diamond"></div>
+  <div class="diag"></div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter">1 / 23</div>
+<div class="hint">← → navigate · F fullscreen</div>
+<div class="dots" id="dots"></div>
+
+<div class="stage" id="stage">
+
+  <!-- 1 · TITLE · 08:00 -->
+  <section class="slide hour-08 active" data-time="08:00" data-day>
+    <div class="kicker anim">James Joyce · 1922</div>
+    <div class="two-col" style="align-items:center">
+      <div>
+        <h1 class="anim d1">Ulysses</h1>
+        <p class="anim d2 muted" style="margin-top:.6em;max-width:40ch">
+          A complete map of the novel — from Telemachus to Penelope — and its bond with Homer's <em>Odyssey</em>
+        </p>
+        <div class="pull anim d3">"History is a nightmare from which I am trying to awake."</div>
+        <p class="anim d4 muted" style="margin-top:1.1em;font-size:.9em">
+          One day · one city · two wanderers · and a Yes that forgives everything
+        </p>
+      </div>
+      <div class="anim d3 medallion">
+        <div>
+          <div class="ch">Dublin</div>
+          <div class="roman">XVI · VI · MCMIV</div>
+          <div class="ch" style="margin-top:.3em">One Day</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · WHY · 09:00 -->
+  <section class="slide hour-09" data-time="09:00" data-day>
+    <div class="kicker anim">The Founding Question</div>
+    <h2 class="anim d1">Why did Joyce choose the <em>Odyssey</em>?</h2>
+    <div class="two-col">
+      <p class="anim d2 dropcap">
+        Joyce was not retelling the epic. He called the <em>Odyssey</em> the "most human" story — because Ulysses is a hero who dislikes war, struggles to get home, and sometimes only wants to listen to a song. His hero is praised not for physical strength but for <span class="accent">cunning and prudence</span> — the very qualities Bloom, an ordinary man, embodies.
+      </p>
+      <div class="card anim d3">
+        <div class="num">4</div>
+        <h3>Four founding reasons</h3>
+        <p>1. A scaffold to order modern chaos<br>
+           2. Epic irony (bathos) and the lowering of the hero<br>
+           3. A universal theme of fatherhood, loss, and return<br>
+           4. The creation of a <span class="accent">modern epic</span> from a single ordinary day</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · THREE MOVEMENTS + MAP · 10:00 -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">Macro-Structure</div>
+    <h2 class="anim d1">Three Movements</h2>
+    <div class="three-col">
+      <div class="arch anim d2">
+        <div class="glyph">I</div>
+        <h3>Telemachus</h3>
+        <p class="muted" style="font-size:.9em">Ch. 1–3 · Stephen · 8–11 a.m.<br>the search for a father</p>
+      </div>
+      <div class="arch anim d3">
+        <div class="glyph">II</div>
+        <h3>The Wanderings</h3>
+        <p class="muted" style="font-size:.9em">Ch. 4–15 · Bloom · 8 a.m.–midnight<br>the journey through Dublin</p>
+      </div>
+      <div class="arch anim d4">
+        <div class="glyph">III</div>
+        <h3>Nostos</h3>
+        <p class="muted" style="font-size:.9em">Ch. 16–18 · Eumaeus, Ithaca, Penelope<br>return &amp; affirmation</p>
+      </div>
+    </div>
+
+    <div class="map-wrap anim d5">
+      <div class="map" aria-label="Chapter shape map">
+        <div class="chip t"><span>Tel</span><span class="n">1</span></div>
+        <div class="chip t"><span>Nes</span><span class="n">2</span></div>
+        <div class="chip t"><span>Pro</span><span class="n">3</span></div>
+        <div class="chip w"><span>Cal</span><span class="n">4</span></div>
+        <div class="chip w"><span>Lot</span><span class="n">5</span></div>
+        <div class="chip w"><span>Had</span><span class="n">6</span></div>
+        <div class="chip w"><span>Aeo</span><span class="n">7</span></div>
+        <div class="chip w"><span>Les</span><span class="n">8</span></div>
+        <div class="chip w"><span>Scy</span><span class="n">9</span></div>
+        <div class="chip w"><span>Wan</span><span class="n">10</span></div>
+        <div class="chip w"><span>Sir</span><span class="n">11</span></div>
+        <div class="chip w"><span>Cyc</span><span class="n">12</span></div>
+        <div class="chip w ban"><span>Nau</span><span class="n">13</span></div>
+        <div class="chip w"><span>Oxe</span><span class="n">14</span></div>
+        <div class="chip w ban"><span>Cir</span><span class="n">15</span></div>
+        <div class="chip r"><span>Eum</span><span class="n">16</span></div>
+        <div class="chip r"><span>Ith</span><span class="n">17</span></div>
+        <div class="chip r ban"><span>Pen</span><span class="n">18</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="lt"></i>Telemachus (Ch. 1–3)</span>
+        <span><i class="lw"></i>The Wanderings (Ch. 4–15)</span>
+        <span><i class="lr"></i>Nostos (Ch. 16–18)</span>
+        <span><i class="lb"></i>⚠ Censored / banned scene</span>
+      </div>
+      <p class="map-caption">
+        <b>How to read the map:</b> each square is one chapter. The letters are the chapter's Homeric name. The number is its position (1–18). <b class="red-accent">Red border + ⚠</b> marks a chapter whose sexual content triggered censorship or contributed to the novel's banning.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4 · TELEMACHUS · 08:00 -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">Chapter 1 · Telemachus</div>
+    <div class="two-col">
+      <div>
+        <h2 class="anim d1">The Martello Tower · 8 a.m.</h2>
+        <p class="anim d2">Stephen Dedalus lives in the seaside tower with Buck Mulligan and Haines. Mulligan shaves, mocks the Mass, and reproaches Stephen for refusing to pray at his dying mother's bedside.</p>
+        <div class="pull anim d3">Mulligan takes the tower key and leaves — Stephen sees him as a <span class="accent">usurper</span>.</div>
+      </div>
+      <div class="card anim d4">
+        <div class="badge">Key moment</div>
+        <p>The key taken; the tower usurped — the first wound of displacement.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Homer's Telemachus searches for his lost father. Stephen, too, is searching for a spiritual father — and that search will lead him, later, to Bloom.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · NESTOR & PROTEUS · 10:00 -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">Chapters 2 &amp; 3</div>
+    <h2 class="anim d1">Nestor and Proteus</h2>
+    <div class="two-col">
+      <div class="card anim d2">
+        <h3>Nestor · Mr Deasy's school · 10 a.m.</h3>
+        <p>Stephen teaches, collects his meagre wages, and hears Mr Deasy's antisemitic remarks. The famous line is born:</p>
+        <div class="pull" style="font-size:1.05em">"History is a nightmare from which I am trying to awake."</div>
+      </div>
+      <div class="card anim d3">
+        <h3>Proteus · Sandymount Strand · 11 a.m.</h3>
+        <p>The whole chapter is interior monologue and stream of consciousness: philosophy, theology, Paris memories, his dead mother. The hardest part of <em>Telemachus</em>.</p>
+        <div class="badge" style="margin-top:.8em">Key moment</div>
+        <p>Stephen writes a poem and feels there is no one to read it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CALYPSO · 08:00 -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">Chapter 4 · Calypso</div>
+    <h2 class="anim d1">Bloom Enters · 7 Eccles Street</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom prepares Molly's breakfast, buys a kidney, and sees a letter from his daughter and a letter from <span class="accent">Blazes Boylan</span>, Molly's lover. He burns the kidney and broods on his wife's infidelity.</p>
+        <div class="pull">Molly = Calypso; Bloom/Ulysses is "held captive" in his own home.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>Bloom leaves the house key behind and leaves the door ajar so he can return — the first sign of his wandering.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Calypso kept Ulysses captive for seven years; Molly keeps Bloom at home.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · LOTUS EATERS · 10:00 -->
+  <section class="slide hour-10" data-time="10:00" data-day>
+    <div class="kicker anim">Chapter 5 · Lotus Eaters</div>
+    <h2 class="anim d1">By the Liffey · 10 a.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>A letter arrives from Martha Clifford. Bloom sits in a church and observes the Catholic rite with irony. Then he buys his famous lemon soap — which stays with him to the end of the book.</p>
+        <div class="pull">Ulysses' men lost memory and the will to return by eating the lotus; Bloom, too, is in a state of "temporary forgetting."</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The purchase of the lemon soap; the scent of lemon becomes a motif throughout the novel.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>The lotus = forgetfulness and temporary escape from the reality of Molly's betrayal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · HADES · 11:00 -->
+  <section class="slide hour-11" data-time="11:00" data-day>
+    <div class="kicker anim">Chapter 6 · Hades</div>
+    <h2 class="anim d1">Glasnevin Cemetery · 11 a.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Paddy Dignam's funeral. Bloom thinks of his father's suicide and of his infant son <span class="accent">Rudy</span>, who died. The whole journey is steeped in references to death.</p>
+        <div class="pull">When the carriage passes Boylan, Bloom looks at his fingernails and calls him "the worst man in Dublin."</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The silent encounter with Boylan in the street — Bloom withdraws by studying his nails.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Hades = the realm of the dead; Bloom/Ulysses descends into the underworld and confronts loss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · AEOLUS · 12:00 -->
+  <section class="slide hour-12" data-time="12:00" data-day>
+    <div class="kicker anim">Chapter 7 · Aeolus</div>
+    <h2 class="anim d1">The Newspaper Office · Noon</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom arrives to renew an advertisement; Stephen brings Mr Deasy's letter. They <span class="accent">see each other but do not speak</span>. The chapter is narrated through ironic newspaper headlines.</p>
+        <div class="pull">"Wind" is a metaphor for speech: the office is full of talk and rumour, but it is mostly ineffective and misleading.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The near-miss of Bloom and Stephen — one of the most important moments in the book.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Aeolus is the god of the winds; words, like wind, blow Ulysses off course.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · LESTRYGONIANS · 13:00 -->
+  <section class="slide hour-13" data-time="13:00" data-day>
+    <div class="kicker anim">Chapter 8 · Lestrygonians</div>
+    <h2 class="anim d1">Davy Byrne's Pub · 1 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom is hungry but disgusted by the animal-like diners in the restaurant. He eats a gorgonzola sandwich and drinks wine, then flees from Boylan.</p>
+        <div class="pull">The Lestrygonians were cannibals; here, men eating like animals are a modern reflection of that same "cannibalism."</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The cunning escape from Boylan in the street — like Ulysses escaping the cannibal giants.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>The Lestrygonians = a cannibal people; animalistic eating as modern cannibalism.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · SCYLLA & CHARYBDIS · 14:00 -->
+  <section class="slide hour-13" data-time="14:00" data-day>
+    <div class="kicker anim">Chapter 9 · Scylla and Charybdis</div>
+    <h2 class="anim d1">The National Library · 2 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Stephen presents his elaborate theory of Shakespeare and <em>Hamlet</em>: that Shakespeare played the role of his own spiritual father in the play. Bloom passes by and listens unseen.</p>
+        <div class="pull">Stephen is caught between two intellectual dangers: over-theorising and drowning in doubt.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The "spiritual father" theory points, indirectly, to the future bond between Stephen and Bloom.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Scylla and Charybdis were the two deadly perils of Ulysses' route; here, Stephen's two intellectual perils.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · WANDERING ROCKS · 15:00 -->
+  <section class="slide hour-15" data-time="15:00" data-day>
+    <div class="kicker anim">Chapter 10 · Wandering Rocks</div>
+    <h2 class="anim d1">The Streets of Dublin · 3 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Nineteen short vignettes: the life of the city as a formal procession passes through. Bloom, Stephen, Molly and Boylan are all in motion.</p>
+        <div class="pull">The city itself becomes the "wandering rock"; its inhabitants pass one another without ever truly meeting.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>Molly throws a coin from the window to a beggar — an image of her independence and generosity, against Bloom's imagining of her.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>The Wandering Rocks = the clashing rocks that endangered ships; here, the accidental collisions of people in the city.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · SIRENS · 16:00 -->
+  <section class="slide hour-15" data-time="16:00" data-day>
+    <div class="kicker anim">Chapter 11 · Sirens</div>
+    <h2 class="anim d1">The Ormond Hotel · 4 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>The chapter is thoroughly musical (a fugue). Bloom dines, hears piano and song. Molly and Boylan are in the same hotel, and Bloom flees.</p>
+        <div class="pull">Song and music are a seductive, dangerous force; Bloom/Ulysses must pass through them.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>Bloom sees Boylan from the window on his way to meet Molly — and chooses not to intervene.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>The Sirens lured sailors to their death with song; here, song and the allure of women.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · CYCLOPS · 17:00 -->
+  <section class="slide hour-17" data-time="17:00">
+    <div class="kicker anim">Chapter 12 · Cyclops</div>
+    <h2 class="anim d1">Barney Kiernan's Pub · 5 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>An argument with "the Citizen," a nationalist antisemite. Bloom's famous reply:</p>
+        <div class="pull">"Christ was a Jew, like my father."</div>
+        <p style="margin-top:.7em">He then flees, and the Citizen hurls a biscuit tin after him.</p>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>Bloom's historic reply, and his flight from the pub as the biscuit tin is thrown at him.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>The Cyclopes were one-eyed giants; the Citizen is one-dimensional and short-sighted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · NAUSICAA · 20:00 · ★ THE BANNED CHAPTER ★ -->
+  <section class="slide hour-20" data-time="20:00" data-night>
+    <div class="banned">
+      <span>This chapter triggered the 1921 obscenity trial</span>
+      <span class="ban-year">Banned in US &amp; UK until 1933–34</span>
+    </div>
+    <div class="kicker anim" style="margin-top:2.2em">Chapter 13 · Nausicaa</div>
+    <h2 class="anim d1">Sandymount Strand · 8 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom watches Gerty MacDowell. The chapter is written in the style of a cheap romance. <span class="red-accent">Bloom masturbates</span> as fireworks burst in the sky.</p>
+        <div class="pull">Gerty/Nausicaa is the object of Bloom's fantasy; but the fantasy ends in a moment that is both earthy and human.</div>
+      </div>
+      <div class="card obscene anim d3">
+        <div class="badge">⚠ The Scene That Banned the Book</div>
+        <p><strong>What happens:</strong> Gerty leans back to watch the fireworks, displaying her underwear. Bloom, watching from a distance, masturbates. The scene was considered obscene because it depicted <span class="red-accent">non-reproductive sexuality</span> in public — and Gerty, dressed in the blue and white of the Virgin Mary, linked exhibitionism to the Benediction nearby.</p>
+        <div class="badge" style="margin-top:.8em">Historical consequence</div>
+        <p>The July–August 1920 issue of <em>The Little Review</em> published this chapter. The New York Society for the Prevention of Vice prosecuted the editors, Margaret Anderson and Jane Heap. In February 1921 they were found guilty and fined $50 each. <strong>This is the specific chapter that made <em>Ulysses</em> unpublishable in the US.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 · OXEN OF THE SUN · 22:00 -->
+  <section class="slide hour-22" data-time="22:00" data-night>
+    <div class="kicker anim">Chapter 14 · Oxen of the Sun</div>
+    <h2 class="anim d1">The Maternity Hospital · 10 p.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom visits Mina Purefoy, who is in labour. Stephen is there too, and their <span class="accent">first real meeting</span> occurs. The style parodies the history of English prose, from Latin to slang.</p>
+        <div class="pull">The father who has lost a son and the son who has lost a father, side by side — birth against Stephen's and his friends' destructive behaviour.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The first confrontation of Bloom and Stephen; Bloom worries that Stephen is drunk.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Ulysses' men slaughtered the sacred Oxen of the Sun and were destroyed; here, birth against destruction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 · CIRCE · 00:00 · ★ OBSCENE HALLUCINATIONS ★ -->
+  <section class="slide hour-00" data-time="00:00" data-night>
+    <div class="banned">
+      <span>Hallucinatory sadomasochistic content</span>
+      <span class="ban-year">Contributed to bans in US, UK, Australia</span>
+    </div>
+    <div class="kicker anim" style="margin-top:2.2em">Chapter 15 · Circe</div>
+    <h2 class="anim d1">Bella Cohen's · Midnight</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom follows Stephen into a brothel. The chapter is written as a play and filled with hallucinations. Stephen smashes the chandelier, a British soldier punches him, and Bloom cares for him.</p>
+        <div class="pull">Stephen hallucinates that his mother's corpse rises from the ground and reproaches him.</div>
+      </div>
+      <div class="card obscene anim d3">
+        <div class="badge">⚠ The Most Extreme Sexual Content in the Novel</div>
+        <p><strong>What happens:</strong> In Bloom's hallucinations, he adopts the position of a prostitute and engages in <span class="red-accent">sadomasochistic gender play</span> with the brothel keeper, Bella Cohen. He is dominated, feminised, and humiliated in a series of fantasy transformations.</p>
+        <div class="badge" style="margin-top:.8em">Why it was censored</div>
+        <p>Victorian and early-20th-century censors considered the depiction of masochism, cross-dressing, and gender inversion morally corrupting. The scene reflected power dynamics and exploitative relations in "respectable" society, which made it doubly dangerous. When the novel was finally tested in court in 1933, Judge Woolsey ruled it was not "dirt for dirt's sake" — but this chapter was among the passages that made the case necessary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 · EUMAEUS · 02:00 -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">Chapter 16 · Eumaeus</div>
+    <h2 class="anim d1">The Cabman's Shelter · 1 a.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom takes Stephen to the shelter. They drink cocoa and talk of language and life. Bloom offers Stephen a bed for the night.</p>
+        <div class="pull">The cocoa is a moment of intimacy and fatherly care.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>The offer of cocoa; Stephen declines the bed, but a human bond has been formed.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Eumaeus was Ulysses' loyal swineherd; here, Bloom/Ulysses shelters Stephen/Telemachus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 · ITHACA · 02:00 -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">Chapter 17 · Ithaca</div>
+    <h2 class="anim d1">Bloom's House · 2 a.m.</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Bloom and Stephen go to Eccles Street. Stephen declines the offer, urinates in the garden, and vanishes into the night. The chapter is written in question-and-answer form.</p>
+        <div class="pull">Bloom/Ulysses returns home (to Ithaca), but the return is incomplete, because Stephen/Telemachus leaves him.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Key moment</div>
+        <p>Urinating side by side in the garden — the symbol of their final, and yet earthy, bond.</p>
+        <div class="badge" style="margin-top:1em">Why the name</div>
+        <p>Ithaca is Ulysses' homeland; Bloom's return home after his wanderings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · PENELOPE · 02:00 · ★ MOLLY'S SOLILOQUY ★ -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="banned">
+      <span>Cited in the 1933 trial for sexual explicitness</span>
+      <span class="ban-year">"tremendous big red brute of a thing"</span>
+    </div>
+    <div class="kicker anim" style="margin-top:2.2em">Chapter 18 · Penelope</div>
+    <h2 class="anim d1">Bloom's Bedroom · After Midnight</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Molly lies in bed and, in an unbroken stream of consciousness without punctuation, thinks of everything: her youth in Gibraltar, her lovers, her betrayal of Bloom, and the moment she said yes to him.</p>
+        <div class="pull">"...and yes I said yes I will Yes"</div>
+      </div>
+      <div class="card obscene anim d3">
+        <div class="badge">⚠ The Closing Chapter's Explicit Language</div>
+        <p><strong>What happens:</strong> Molly's eight-sentence soliloquy includes explicit memories of sex with Boylan: she recalls his <span class="red-accent">"tremendous big red brute of a thing"</span> and the "determined vicious look in his eye." She also thinks frankly about menstruation, bodily functions, and her own desire.</p>
+        <div class="badge" style="margin-top:.8em">Why it was censored</div>
+        <p>At the 1933 US trial (<em>United States v. One Book Called Ulysses</em>), this chapter was specifically criticised for its sexual explicitness and "obscene language." Judge Woolsey nevertheless ruled that the novel as a whole was not pornographic — famously noting that "whilst in many places the effect of 'Ulysses' on the reader undoubtedly is somewhat emetic, nowhere does it tend to be an aphrodisiac." The ban was lifted, and Random House published the novel in January 1934.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 · THE MEETING · 22:00 -->
+  <section class="slide hour-22" data-time="22:00" data-night>
+    <div class="kicker anim">The Heart of the Novel</div>
+    <h2 class="anim d1">Why Must These Two Meet?</h2>
+    <div class="two-col">
+      <div class="anim d2">
+        <p>Joyce deliberately kept Bloom out of <em>Telemachus</em> so that we would feel the absence of the father. Stephen, alone, searches for a father; Bloom, wandering, flees his home. In Chapter 14 they meet, and Bloom plays the "spiritual father" to Stephen.</p>
+        <div class="pull">This bond is the novel's semantic backbone — not an accident.</div>
+      </div>
+      <div class="card anim d3">
+        <div class="badge">Three layers of the bond</div>
+        <div class="rail">
+          <div class="stop"><b>Father and son</b> — Bloom and Stephen</div>
+          <div class="stop"><b>Ulysses and Telemachus</b> — the myth</div>
+          <div class="stop"><b>Author and work</b> — Joyce and Shakespeare, in Ch. 9</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 · WHY HOMER · 08:00 -->
+  <section class="slide hour-08" data-time="08:00" data-day>
+    <div class="kicker anim">Conclusion</div>
+    <h2 class="anim d1">The Bond Between <em>Ulysses</em> and the <em>Odyssey</em> Is Not Decorative</h2>
+    <div class="three-col">
+      <div class="arch anim d2">
+        <div class="glyph">I</div>
+        <h3>Scaffold</h3>
+        <p class="muted" style="font-size:.9em">Ordering the chaos of modern life through the ancient pattern of myth.</p>
+      </div>
+      <div class="arch anim d3">
+        <div class="glyph">II</div>
+        <h3>Irony</h3>
+        <p class="muted" style="font-size:.9em">The epic hero in the form of an ordinary man; grandeur lowered to humanity.</p>
+      </div>
+      <div class="arch anim d4">
+        <div class="glyph">III</div>
+        <h3>Modern Epic</h3>
+        <p class="muted" style="font-size:.9em">The life of one ordinary man, on one ordinary day, is as epic as the voyages of Ulysses.</p>
+      </div>
+    </div>
+    <p class="anim d5 muted" style="margin-top:1.2em">
+      From a seemingly simple story, Joyce built a layer of mythic meaning and a profound meditation on humanity, memory, and the return home.
+    </p>
+  </section>
+
+  <!-- 23 · CLOSING · 02:00 -->
+  <section class="slide hour-02" data-time="02:00" data-night>
+    <div class="kicker anim">Fin</div>
+    <h2 class="anim d1" style="text-align:center">And Yes, He Said Yes, I Will Say Yes</h2>
+    <div class="two-col" style="margin-top:.5em">
+      <div class="card anim d2">
+        <div class="stanza" style="font-size:1.15em">
+          "History is a nightmare from which I am trying to awake."
+        </div>
+        <p class="muted" style="text-align:center;margin-top:.6em;font-size:.85em">— Stephen Dedalus</p>
+      </div>
+      <div class="card obscene anim d3">
+        <div class="stanza" style="font-size:1.15em;color:var(--red-bright)">
+          "...and yes I said yes I will Yes"
+        </div>
+        <p class="muted" style="text-align:center;margin-top:.6em;font-size:.85em">— Molly Bloom (the chapter that helped end the ban)</p>
+      </div>
+    </div>
+    <p class="anim d4 muted" style="text-align:center;margin-top:1.2em;font-size:.9em">
+      Ulysses · James Joyce · 1922 · Banned in the US & UK until 1933–34
+    </p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const pBox=document.getElementById('particles');
+  for(let k=0;k<30;k++){const p=document.createElement('div');p.className='particle';
+    const s=2+Math.random()*5;p.style.width=s+'px';p.style.height=s+'px';
+    p.style.left=Math.random()*100+'vw';p.style.top=(100+Math.random()*20)+'vh';
+    p.style.animationDuration=(10+Math.random()*14)+'s';p.style.animationDelay=(-Math.random()*20)+'s';
+    pBox.appendChild(p);}
+
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsBox=document.getElementById('dots');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const clock=document.getElementById('clock');
+  const hourHand=document.getElementById('hourHand');
+  const minHand=document.getElementById('minHand');
+  const clockLabel=document.getElementById('clockLabel');
+  let i=0;
+
+  slides.forEach((_,idx)=>{
+    const d=document.createElement('div');d.className='dot'+(idx===0?' active':'');
+    d.addEventListener('click',()=>go(idx));dotsBox.appendChild(d);});
+  const dots=[...document.querySelectorAll('.dot')];
+
+  function setClock(slide){
+    const t=slide.dataset.time||'12:00';
+    const [h,m]=t.split(':').map(Number);
+    hourHand.style.transform=`rotate(${((h%12)*30+m*0.5)}deg)`;
+    minHand.style.transform=`rotate(${m*6}deg)`;
+    const accent=getComputedStyle(slide).getPropertyValue('--t-accent').trim();
+    clock.style.setProperty('--clock-accent',accent);
+    const isDay=slide.hasAttribute('data-day');
+    const isNight=slide.hasAttribute('data-night');
+    clock.classList.toggle('is-day',isDay);
+    clock.classList.toggle('is-night',isNight||(!isDay&&(h>=18||h<6)));
+    let word='Morning';
+    if(h>=12&&h<17)word='Afternoon';
+    else if(h>=17&&h<20)word='Dusk';
+    else if(h>=20||h<4)word='Night';
+    else if(h>=4&&h<8)word='Dawn';
+    clockLabel.textContent=t.padStart(5,'0')+' · '+word;
+  }
+
+  function go(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.remove('active');dots[i].classList.remove('active');
+    i=n;
+    slides[i].classList.add('active');dots[i].classList.add('active');
+    slides[i].querySelectorAll('.anim').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+    counter.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=(i/(slides.length-1)*100)+'%';
+    setClock(slides[i]);
+  }
+
+  document.addEventListener('keydown',e=>{
+    // RIGHT / DOWN / Space / PageDown → NEXT
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){
+      e.preventDefault(); go(i+1);
+    }
+    // LEFT / UP / PageUp → PREVIOUS
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){
+      e.preventDefault(); go(i-1);
+    }
+    if(e.key==='Home'){ e.preventDefault(); go(0); }
+    if(e.key==='End'){ e.preventDefault(); go(slides.length-1); }
+    if(e.key.toLowerCase()==='f'){
+      if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(dx<-50)go(i+1);        // swipe left → next
+    if(dx>50)go(i-1);         // swipe right → previous
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
