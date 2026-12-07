@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E8">
+<title>خوانش اول: خوانش فمینیستی — ایدث در آینهٔ الیزابت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F1E8; --bg-alt: #EDE6D9; --cream: #FBF8F1;
+    --text: #2A2A35; --text-soft: #5C5C68;
+    --blue: #7F9CC0; --rose: #D79AA0; --gold: #C9A55A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Vazirmatn', sans-serif; line-height: 1.9;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(201,165,90,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(127,156,192,0.05) 0%, transparent 42%);
+  }
+  .progress-bar {
+    position: fixed; top: 0; right: 0; height: 2px;
+    background: linear-gradient(to left, var(--blue), var(--rose), var(--gold));
+    width: 0%; z-index: 100; transition: width 0.1s linear;
+  }
+  .chapter { position: relative; padding: 4rem 1.5rem; z-index: 1; }
+  .chapter.alt { background: var(--bg-alt); }
+  .chapter.hero {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+    padding-top: max(3rem, env(safe-area-inset-top));
+    padding-bottom: max(3rem, env(safe-area-inset-bottom));
+  }
+  .hero-mark {
+    width: 40px; height: 40px; margin: 0 auto 1.8rem;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .hero-mark::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+  .hero-mark::after { content: ''; position: absolute; inset: -8px; border: 1px solid rgba(201,165,90,0.28); border-radius: 50%; }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Noto Naskh Arabic', serif; font-weight: 700;
+    font-size: clamp(1.7rem, 7.8vw, 2.6rem); line-height: 1.55; margin-bottom: 1.2rem;
+  }
+  .hero-title .accent { color: var(--blue); font-style: italic; }
+  .hero-divider { width: 55px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0 auto 1.3rem; }
+  .hero-subtitle { font-size: 0.9rem; color: var(--text-soft); font-style: italic; font-weight: 300; max-width: 280px; margin: 0 auto; }
+  .hero-subtitle em { color: var(--rose); font-weight: 500; }
+  .scroll-hint {
+    margin-top: 2.6rem; font-family: 'Cormorant Garamond', serif;
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--text-soft); display: flex; flex-direction: column;
+    align-items: center; gap: 0.7rem; animation: float 2.8s ease-in-out infinite;
+  }
+  .scroll-hint::after { content: ''; width: 1px; height: 28px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  @keyframes float { 0%,100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(7px); opacity: 1; } }
+
+  /* چکیدهٔ رمان — کارت مرکزی */
+  .summary-section {
+    padding: 4rem 1.5rem;
+    background: var(--bg-alt);
+    border-top: 1px solid rgba(201,165,90,0.15);
+    border-bottom: 1px solid rgba(201,165,90,0.15);
+  }
+  .summary-label {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.6rem;
+  }
+  .summary-card {
+    max-width: 380px; margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid rgba(127,156,192,0.4);
+    padding: 2.4rem 1.6rem;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 2px 24px rgba(42,42,53,0.04);
+  }
+  .summary-card::before, .summary-card::after {
+    content: ''; position: absolute; width: 18px; height: 18px; border: 1px solid var(--gold);
+  }
+  .summary-card::before { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .summary-card::after { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+  .summary-words {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-weight: 700;
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+  }
+  .summary-words .accent { color: var(--blue); }
+  .summary-words .accent-rose { color: var(--rose); }
+  .summary-divider {
+    width: 42px; height: 1px;
+    background: var(--gold);
+    margin: 0 auto 1.4rem; opacity: 0.7;
+  }
+  .summary-explanation {
+    font-size: 0.86rem;
+    line-height: 1.95;
+    color: var(--text-soft);
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .summary-explanation em { color: var(--rose); font-style: italic; font-weight: 500; }
+  .summary-explanation strong { color: var(--text); font-weight: 600; }
+
+  /* نقل‌قول آستن */
+  .quote-section {
+    padding: 3.5rem 1.8rem; text-align: center;
+    border-top: 1px solid rgba(201,165,90,0.15);
+    border-bottom: 1px solid rgba(201,165,90,0.15);
+  }
+  .quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; line-height: 0.5; color: var(--gold); opacity: 0.5; margin-bottom: 0.5rem; height: 1.8rem; }
+  .quote-text { font-family: 'Noto Naskh Arabic', serif; font-size: 1.02rem; line-height: 2.05; font-weight: 500; max-width: 320px; margin: 0 auto 1.2rem; }
+  .quote-attribution { font-style: italic; font-size: 0.75rem; color: var(--text-soft); font-weight: 300; }
+  .quote-attribution::before { content: '— '; color: var(--gold); }
+
+  .section-eyebrow {
+    text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .section-title { font-family: 'Noto Naskh Arabic', serif; font-size: 1.4rem; font-weight: 700; text-align: center; line-height: 1.55; }
+  .section-rule { width: 38px; height: 1px; background: var(--gold); margin: 1.1rem auto 1.8rem; opacity: 0.6; }
+
+  .para { font-size: 0.92rem; line-height: 2; margin-bottom: 1rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .para em { color: var(--rose); font-style: italic; font-weight: 500; }
+  .para strong { font-weight: 600; }
+
+  .compare-grid { display: grid; gap: 1.1rem; max-width: 420px; margin: 1.6rem auto 0; }
+  .card {
+    background: var(--cream); border: 1px solid rgba(201,165,90,0.22);
+    border-radius: 3px; padding: 1.4rem 1.2rem 1.4rem 1.4rem; position: relative;
+    box-shadow: 0 2px 16px rgba(42,42,53,0.03);
+  }
+  .card::before { content: ''; position: absolute; top: 0; right: 0; width: 3px; height: 100%; background: var(--blue); }
+  .card.rose::before { background: var(--rose); }
+  .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 0.15rem; color: var(--blue); line-height: 1.2; }
+  .card.rose .card-name { color: var(--rose); }
+  .card-role { font-size: 0.68rem; color: var(--text-soft); margin-bottom: 0.9rem; font-weight: 300; }
+  .card-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .card-list li { font-size: 0.83rem; line-height: 1.8; padding-right: 1rem; position: relative; }
+  .card-list li::before { content: '◦'; position: absolute; right: 0; top: -0.05em; color: var(--gold); font-weight: bold; }
+  .card-list strong { font-weight: 600; }
+
+  .difference-box {
+    max-width: 340px; margin: 1.8rem auto 0; padding: 1.6rem 1.2rem;
+    border: 1px solid rgba(127,156,192,0.35); background: var(--cream);
+    position: relative; text-align: center;
+  }
+  .difference-box::before, .difference-box::after {
+    content: ''; position: absolute; width: 14px; height: 14px; border: 1px solid var(--gold);
+  }
+  .difference-box::before { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .difference-box::after { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+  .difference-label {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .difference-text { font-family: 'Noto Naskh Arabic', serif; font-size: 0.98rem; line-height: 1.95; font-weight: 500; }
+  .difference-text .highlight { color: var(--blue); font-weight: 700; }
+  .difference-text .highlight-rose { color: var(--rose); font-weight: 700; }
+
+  /* بلوک تحلیل */
+  .analysis-block {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .analysis-block .para { margin-bottom: 1.1rem; }
+
+  .end-section {
+    min-height: 55vh; min-height: 55svh;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+    padding: 4rem 2rem max(4rem, env(safe-area-inset-bottom));
+    background: var(--bg-alt);
+    border-top: 1px solid rgba(201,165,90,0.15);
+  }
+  .end-mark {
+    width: 36px; height: 36px; margin: 0 auto 1.4rem;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative; opacity: 0.85;
+  }
+  .end-mark::before { content: ''; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+  .end-mark::after { content: ''; position: absolute; inset: -7px; border: 1px solid rgba(201,165,90,0.25); border-radius: 50%; }
+  .end-title { font-family: 'Noto Naskh Arabic', serif; font-size: 1.05rem; line-height: 1.7; font-weight: 600; max-width: 300px; margin: 0 auto; }
+  .end-note { margin-top: 1.3rem; font-size: 0.78rem; color: var(--text-soft); font-style: italic; font-weight: 300; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (min-width: 600px) {
+    .chapter { padding: 5rem 3rem; }
+    .compare-grid { grid-template-columns: 1fr 1fr; max-width: 720px; gap: 1.4rem; }
+    .hero-title { font-size: 2.9rem; }
+    .section-title { font-size: 1.6rem; }
+    .para { max-width: 500px; }
+    .difference-text { font-size: 1.08rem; }
+    .summary-card { max-width: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- هیرو -->
+<section class="chapter hero">
+  <div class="hero-mark reveal"></div>
+  <div class="hero-eyebrow reveal">خوانش اول</div>
+  <h1 class="hero-title reveal">
+    خوانش <span class="accent">فمینیستی</span><br>
+    ایدث در آینهٔ الیزابت
+  </h1>
+  <div class="hero-divider reveal"></div>
+  <p class="hero-subtitle reveal">آیا بروکنر همان آستن است — با <em>کت‌وشلواری تیره‌تر</em>؟</p>
+  <div class="scroll-hint reveal">اسکرول کنید</div>
+</section>
+
+<!-- چکیدهٔ رمان -->
+<section class="summary-section">
+  <div class="summary-label reveal">چکیدهٔ رمان</div>
+  <div class="summary-card reveal">
+    <div class="summary-words">
+      <span class="accent">پذیرش</span> تنهایی<br>
+      به معنای <span class="accent-rose">آزادی</span>
+    </div>
+    <div class="summary-divider"></div>
+    <p class="summary-explanation">
+      ایدث در پایان نه با «قهرمانی عاشقانه»، بل با <strong>پذیرش تنهایی هستی‌شناختی</strong> به آزادی می‌رسد — تنها راهی که برای رهایی از قراردادهای مردسالارانه باقی می‌ماند.
+    </p>
+  </div>
+</section>
+
+<!-- نقل‌قول -->
+<section class="quote-section">
+  <div class="quote-mark reveal">“</div>
+  <p class="quote-text reveal">
+    در من سرسختی‌ای هست که هرگز تسلیم ترس از ارادهٔ دیگران نمی‌شود.
+  </p>
+  <p class="quote-attribution reveal">الیزابت بنت، غرور و تعصب</p>
+</section>
+
+<!-- مقایسه -->
+<section class="chapter">
+  <div class="section-eyebrow reveal">مقایسه‌ای ناگزیر</div>
+  <h2 class="section-title reveal">دو زن، یک انتخاب</h2>
+  <div class="section-rule reveal"></div>
+
+  <p class="para reveal">
+    هر دو پیشنهاد ازدواجی «امن» را رد می‌کنند — الیزابت، کالینز را؛ ایدث، نویل را. اما آیا رد کردنِ مشترک، به معنای سرنوشتِ مشترک است؟
+  </p>
+
+  <div class="compare-grid">
+    <div class="card reveal">
+      <div class="card-name">Elizabeth</div>
+      <div class="card-role">غرور و تعصب · ۱۸۱۳</div>
+      <ul class="card-list">
+        <li>خودمختاری را در <strong>رابطه</strong> بازمی‌یابد: ازدواج با دارسی بر پایهٔ احترام متقابل.</li>
+        <li>جهانِ آستن به قهرمانش <strong>اجازهٔ برنده شدن</strong> می‌دهد.</li>
+      </ul>
+    </div>
+    <div class="card rose reveal">
+      <div class="card-name">Edith</div>
+      <div class="card-role">هتل دولاک · ۱۹۹۳</div>
+      <ul class="card-list">
+        <li>خودمختاری را در <strong>قطع رابطه</strong> بازمی‌یابد: بازگشت به تنهایی.</li>
+        <li>جهانِ بروکنر «رمانس» را <strong>نقد</strong> می‌کند تا نشان دهد چرا شکست می‌خورد.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="difference-box reveal">
+    <div class="difference-label">تفاوت بنیادین</div>
+    <p class="difference-text">
+      آزادیِ ایدث، آزادیِ <span class="highlight">پس از شکست</span> است —<br>
+      نه آزادیِ <span class="highlight-rose">پیش از پیروزی</span>.
+    </p>
+  </div>
+</section>
+
+<!-- خوانش فمینیستی -->
+<section class="chapter alt">
+  <div class="section-eyebrow reveal">تحلیل</div>
+  <h2 class="section-title reveal">ایدث، سوژه‌ای که خودش را پس می‌گیرد</h2>
+  <div class="section-rule reveal"></div>
+
+  <div class="analysis-block">
+    <p class="para reveal">
+      در خوانش فمینیستی، ایدث نه یک قربانی است و نه یک شکست‌خورده. او زنی است که در جهانی مردسالار، <strong>سوژگیِ</strong> خود را پس می‌گیرد — اما به بهایی سنگین.
+    </p>
+    <p class="para reveal">
+      رد کردن نویل، صرفاً رد کردن یک مرد نیست. رد کردن <em>«معاملهٔ امن»</em> است: ازدواجی که امنیت می‌دهد اما زن را به «کارکرد» تقلیل می‌دهد. ایدث این را می‌فهمد و می‌گوید: <strong>«اگر با او ازدواج کنم، سنگ می‌شوم، بخشی از مجموعه‌اش می‌شوم.»</strong>
+    </p>
+    <p class="para reveal">
+      زنانی که در هتل دور ایدث را گرفته‌اند — مونیکا که شوهرش او را برای «درمان ناباروری» تبعید کرده، مادام دو بونوی که از خانه‌اش رانده شده، خانم پوزی که در خودشیفتگی‌اش زندانی است — هر کدام <strong>آینه‌ای از یک سرنوشت ممکن</strong> هستند. ایدث در آن‌ها می‌بیند که اگر تسلیم شود، چه می‌شود.
+    </p>
+    <p class="para reveal">
+      و در پایان، او <strong>تنهایی را انتخاب می‌کند</strong> — نه از سر ضعف، بل از سر آگاهی. این «آزادی» است، اما آزادیِ تلخ. آزادیِ کسی که فهمیده در جهانِ موجود، <em>راه دیگری ندارد</em>.
+    </p>
+  </div>
+</section>
+
+<!-- پایان -->
+<section class="end-section">
+  <div class="end-mark reveal"></div>
+  <p class="end-title reveal">
+    ایدث تنها می‌ماند — اما این بار، آگاهانه.
+  </p>
+  <p class="end-note reveal">پایان خوانش اول</p>
+</section>
+
+<script>
+  const progressBar = document.getElementById('progressBar');
+  let ticking = false;
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
+  }, { passive: true });
+  updateProgress();
+
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealElements.forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.08 + 's';
+    revealObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>
